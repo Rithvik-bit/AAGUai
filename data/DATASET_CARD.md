@@ -8,4 +8,5 @@
 - **PII:** scrubbed by `data/clean.py`; names by hand. Raw files stay in `data/raw/`,
   which git ignores.
 - **Splits:** by `campaign_id`. Synthetic rows never in test.
+- **Importer:** `data/import_sms.py` (donor SMS export → cleaned rows). How to collect: `COLLECTION_PLAYBOOK.md`.
 - **Known gaps:** fill in as collection runs (language balance, categories with < 20 rows).
