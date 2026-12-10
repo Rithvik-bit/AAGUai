@@ -1,0 +1,302 @@
+{
+  "model": "aagu1.o",
+  "trained_on": "2026-12-11",
+  "rows": 16242,
+  "threshold": 0.652677,
+  "test_overall": {
+    "n": 3252,
+    "scam": 1264,
+    "legit": 1988,
+    "recall": 0.9533,
+    "false_alarm_rate": 0.0096,
+    "precision": 0.9845
+  },
+  "test_by_source": {
+    "bolewara": {
+      "n": 18,
+      "scam": 10,
+      "legit": 8,
+      "recall": 0.7,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "indiascam9": {
+      "n": 238,
+      "scam": 190,
+      "legit": 48,
+      "recall": 0.9684,
+      "false_alarm_rate": 0.1042,
+      "precision": 0.9735
+    },
+    "lang14": {
+      "n": 1232,
+      "scam": 620,
+      "legit": 612,
+      "recall": 0.9935,
+      "false_alarm_rate": 0.0033,
+      "precision": 0.9968
+    },
+    "ridham115": {
+      "n": 317,
+      "scam": 160,
+      "legit": 157,
+      "recall": 0.875,
+      "false_alarm_rate": 0.0764,
+      "precision": 0.9211
+    },
+    "scam_ham_india": {
+      "n": 428,
+      "scam": 165,
+      "legit": 263,
+      "recall": 0.9455,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "uci_sms_spam": {
+      "n": 1019,
+      "scam": 119,
+      "legit": 900,
+      "recall": 0.8571,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    }
+  },
+  "test_by_language": {
+    "bn": {
+      "n": 168,
+      "scam": 81,
+      "legit": 87,
+      "recall": 0.9877,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "bn-Latn": {
+      "n": 24,
+      "scam": 15,
+      "legit": 9,
+      "recall": 0.7333,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "en": {
+      "n": 1730,
+      "scam": 448,
+      "legit": 1282,
+      "recall": 0.9308,
+      "false_alarm_rate": 0.0039,
+      "precision": 0.9882
+    },
+    "gu": {
+      "n": 149,
+      "scam": 80,
+      "legit": 69,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "hi": {
+      "n": 243,
+      "scam": 138,
+      "legit": 105,
+      "recall": 0.9638,
+      "false_alarm_rate": 0.0286,
+      "precision": 0.9779
+    },
+    "hi-Latn": {
+      "n": 368,
+      "scam": 193,
+      "legit": 175,
+      "recall": 0.943,
+      "false_alarm_rate": 0.04,
+      "precision": 0.963
+    },
+    "ks": {
+      "n": 152,
+      "scam": 75,
+      "legit": 77,
+      "recall": 1.0,
+      "false_alarm_rate": 0.026,
+      "precision": 0.974
+    },
+    "mixed-Latn": {
+      "n": 64,
+      "scam": 54,
+      "legit": 10,
+      "recall": 1.0,
+      "false_alarm_rate": 0.1,
+      "precision": 0.9818
+    },
+    "mr": {
+      "n": 151,
+      "scam": 82,
+      "legit": 69,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "mr-Latn": {
+      "n": 20,
+      "scam": 11,
+      "legit": 9,
+      "recall": 1.0,
+      "false_alarm_rate": 0.1111,
+      "precision": 0.9167
+    },
+    "pa": {
+      "n": 138,
+      "scam": 65,
+      "legit": 73,
+      "recall": 0.9692,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "ta-Latn": {
+      "n": 25,
+      "scam": 10,
+      "legit": 15,
+      "recall": 0.9,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "te-Latn": {
+      "n": 20,
+      "scam": 12,
+      "legit": 8,
+      "recall": 0.6667,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    }
+  },
+  "test_by_origin": {
+    "mixed": {
+      "n": 446,
+      "scam": 175,
+      "legit": 271,
+      "recall": 0.9314,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "real": {
+      "n": 1019,
+      "scam": 119,
+      "legit": 900,
+      "recall": 0.8571,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "synthetic": {
+      "n": 1787,
+      "scam": 970,
+      "legit": 817,
+      "recall": 0.9691,
+      "false_alarm_rate": 0.0233,
+      "precision": 0.9802
+    }
+  },
+  "leave_one_source_out": {
+    "bolewara": {
+      "n": 87,
+      "scam": 47,
+      "legit": 40,
+      "recall": 0.7872,
+      "false_alarm_rate": 0.025,
+      "precision": 0.9737
+    },
+    "indiascam9": {
+      "n": 1189,
+      "scam": 949,
+      "legit": 240,
+      "recall": 0.7945,
+      "false_alarm_rate": 0.3833,
+      "precision": 0.8913
+    },
+    "lang14": {
+      "n": 6155,
+      "scam": 3098,
+      "legit": 3057,
+      "recall": 0.6898,
+      "false_alarm_rate": 0.1842,
+      "precision": 0.7915
+    },
+    "ridham115": {
+      "n": 1580,
+      "scam": 797,
+      "legit": 783,
+      "recall": 0.9134,
+      "false_alarm_rate": 0.3423,
+      "precision": 0.7309
+    },
+    "scam_ham_india": {
+      "n": 2137,
+      "scam": 824,
+      "legit": 1313,
+      "recall": 0.3398,
+      "false_alarm_rate": 0.0046,
+      "precision": 0.979
+    },
+    "uci_sms_spam": {
+      "n": 5094,
+      "scam": 594,
+      "legit": 4500,
+      "recall": 0.4091,
+      "false_alarm_rate": 0.0007,
+      "precision": 0.9878
+    }
+  },
+  "model_bytes": 1233044,
+  "features_kept": 40000,
+  "top_scam_ngrams": [
+    "00",
+    "000",
+    "00000",
+    "0000",
+    "000 ",
+    " 000",
+    "0000 ",
+    "tp",
+    "//",
+    "://",
+    ":/",
+    "ttp:/",
+    "p:/",
+    "p://",
+    "tp://",
+    "ttp:",
+    "tp:/",
+    "http:",
+    "/0",
+    "p:",
+    "tp:",
+    "ttp",
+    "htt",
+    "http",
+    " ht"
+  ],
+  "top_legit_ngrams": [
+    " i ",
+    "..",
+    " i",
+    " 00 ",
+    "? ",
+    "000.",
+    "0:00 ",
+    ":00 ",
+    "i ",
+    ".. ",
+    "0000.",
+    " m",
+    "0:00",
+    "0:0",
+    ":00",
+    " th",
+    "0:",
+    ":0",
+    "...",
+    "000. ",
+    "0. ",
+    " it",
+    "00. ",
+    "my",
+    " my"
+  ]
+}

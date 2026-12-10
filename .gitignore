@@ -8,3 +8,6 @@ __pycache__/
 # raw, uncleaned messages never get committed
 data/raw/*
 !data/raw/.gitkeep
+
+# local Python env
+.venv/
