@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+__pycache__/
+.pytest_cache/
+# raw, uncleaned messages never get committed
+data/raw/*
+!data/raw/.gitkeep

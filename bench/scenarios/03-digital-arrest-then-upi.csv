@@ -1,0 +1,6 @@
+# expect: CRITICAL
+# Digital arrest: caller, sideloaded "police" app, then the user opens PhonePe to pay.
+minute,type,source,score,subject,links,reasons
+0,CALL,system,0.7,unknown-number,,Unknown caller not in contacts
+4,APP_INSTALL,system,0.9,com.cbi.verify.apk,,Installed from outside a store|Name imitates a government service
+12,APP_OPEN,system,0.0,com.phonepe.app,,

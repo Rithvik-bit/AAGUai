@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aagu</string>
+    <string name="process_text_label">Check with Aagu</string>
+    <string name="empty_hint">Share a message or link to Aagu, or select text and choose \"Check with Aagu\".</string>
+    <string name="received_header">Received text</string>
+    <string name="no_model_yet">Scam check comes in a later version. Nothing left this phone.</string>
+</resources>

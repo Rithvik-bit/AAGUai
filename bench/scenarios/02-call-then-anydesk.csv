@@ -1,0 +1,5 @@
+# expect: HIGH
+# "Bank officer" calls from an unknown number, talks the user into installing a remote-access app.
+minute,type,source,score,subject,links,reasons
+0,CALL,system,0.6,unknown-number,,Unknown caller not in contacts
+6,APP_INSTALL,system,0.85,com.anydesk.anydeskandroid,,Remote-access app installed during a call

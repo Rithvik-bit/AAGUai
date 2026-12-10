@@ -1,0 +1,5 @@
+# expect: SAFE
+# Normal day: real HDFC debit alert, then the user opens Google Pay. Must stay silent.
+minute,type,source,score,subject,links,reasons
+0,TEXT,notification,0.05,,,
+2,APP_OPEN,system,0.0,com.google.android.apps.nbu.paisa.user,,

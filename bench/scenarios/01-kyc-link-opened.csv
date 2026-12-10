@@ -1,0 +1,5 @@
+# expect: HIGH
+# Fake SBI KYC SMS shared to Aagu, then the user opens its link.
+minute,type,source,score,subject,links,reasons
+0,TEXT,shared,0.8,,http://sbi-kyc.co/x,Asks to update KYC urgently|Threatens account block
+3,URL,system,0.4,https://sbi-kyc.co/x,,Domain imitates a bank

@@ -1,0 +1,4 @@
+# expect: CAUTION
+# KBC lottery message in Romanised Telugu, no further action.
+minute,type,source,score,subject,links,reasons
+0,TEXT,shared,0.75,,,Promises a prize you did not enter for|Asks for a processing fee
