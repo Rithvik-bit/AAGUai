@@ -68,9 +68,14 @@ class Vectoriser:
 
 
 # ---------- logistic regression ----------
-def fit_lr(X: sparse.csr_matrix, y: np.ndarray) -> tuple[np.ndarray, float]:
-    pos = y.mean()
-    sw = np.where(y == 1, 0.5 / pos, 0.5 / (1 - pos))  # balanced class weights
+def balanced_weights(y: np.ndarray, src: list[str]) -> np.ndarray:
+    """Each (source, label) cell gets equal total weight, so no one source (e.g. UCI chat) defines a class."""
+    cells = Counter(zip(src, y.tolist()))
+    w = np.array([1.0 / cells[(s, int(l))] for s, l in zip(src, y)])
+    return w * len(y) / w.sum()
+
+
+def fit_lr(X: sparse.csr_matrix, y: np.ndarray, sw: np.ndarray) -> tuple[np.ndarray, float]:
     n, d = X.shape
 
     def loss(p):
@@ -131,7 +136,7 @@ def train_eval(rows, tr, va, te):
     y = np.array([1 if r["label"] == "scam" else 0 for r in rows])
     vec = Vectoriser.fit([texts[i] for i in tr])
     X = lambda ids: vec.transform([texts[i] for i in ids])
-    w, b = fit_lr(X(tr), y[tr])
+    w, b = fit_lr(X(tr), y[tr], balanced_weights(y[tr], [rows[i]["source"] for i in tr]))
     thr = threshold_for_fpr(scores(X(va), w, b), y[va], TARGET_FPR)
     s_te = scores(X(te), w, b)
     return vec, w, b, thr, s_te, y[te]
