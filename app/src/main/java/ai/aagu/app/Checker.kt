@@ -17,7 +17,10 @@ object Checker {
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "aagu-checker").apply { isDaemon = true } }
     private val analyzer by lazy { TextAnalyzer(TextModel.bundled()) }
 
-    /** One engine for the share-to-check timeline; fed only from [worker], as RiskEngine requires. */
+    /**
+     * One engine for every source (shared, selected, notification), so a message and what follows it
+     * build one timeline. Fed only from [worker], as RiskEngine requires.
+     */
     private val engine = RiskEngine()
 
     /** RiskEngine needs non-decreasing timestamps; a clock correction must not break a check. */
@@ -28,12 +31,13 @@ object Checker {
         worker.execute { analyzer }
     }
 
-    fun check(text: String, onResult: (Result) -> Unit, onError: (Throwable) -> Unit) {
+    /** [source] is "shared" for share/select/paste and "notification" for auto-check. */
+    fun check(text: String, onResult: (Result) -> Unit, onError: (Throwable) -> Unit, source: String = "shared") {
         worker.execute {
             try {
                 val now = maxOf(System.currentTimeMillis(), lastTimestamp).also { lastTimestamp = it }
                 val verdict = analyzer.check(text)
-                val assessment = engine.onEvent(analyzer.toEvent(text, source = "shared", timestamp = now))
+                val assessment = engine.onEvent(analyzer.toEvent(text, source = source, timestamp = now))
                 onResult(Result(verdict, assessment))
             } catch (t: Throwable) {
                 onError(t)

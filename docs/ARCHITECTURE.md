@@ -8,7 +8,7 @@ unless the user donates a message on purpose. Everything below is sized for budg
  ┌──────────────────────────── Android app (app/) ────────────────────────────┐
  │  Sensors (each opt-in)            Checker (one worker thread)   UI         │
  │  • Share / "Check with Aagu"  ─┐                                            │
- │  • Notification listener*      ├─► TextAnalyzer ─┐                          │
+ │  • Notification listener       ├─► TextAnalyzer ─┐                          │
  │  • Link-open intercept*        ├─► UrlAnalyzer  ─┼─► ScamEvent ─► RiskEngine ─► Assessment ─► verdict,
  │  • Call state / installs*     ─┘   (CallAnalyzer*)┘   (30-min timeline,          reasons,
  │                                                        chain rules)              actions
@@ -27,14 +27,14 @@ unless the user donates a message on purpose. Everything below is sized for budg
 | Module | Language | Role | Status |
 |---|---|---|---|
 | `core/` (aagu-core) | Kotlin, JVM 17, no dependencies | Features, model loader, analyzers, risk engine. Ships inside the app and later as an SDK for banking/UPI apps | **Built, tested** |
-| `app/` | Kotlin, Android (minSdk 26, no INTERNET permission) | Sensors, `Checker` worker, UI | Share-to-check **built** (debug APK 1.18 MB); not yet run on a device |
+| `app/` | Kotlin, Android (minSdk 26, no INTERNET permission) | Sensors, `Checker` worker, UI | Branded UI, share-to-check and notification auto-check **built**; run on an Android 15 emulator, not yet on a phone |
 | `ml/` | Python (numpy/scipy) | Corpus, training, evaluation, export | Built |
 | `data/` | Python | Cleaning, validation, donor import, labelling rules | Built |
 | `bench/` | CSV scenarios | Chain-level regression tests replayed by `core` tests | Built |
 
 ## 2. On-device pipeline
 
-1. **Sensor** gets text (share sheet, text-selection menu; later notification listener) or a URL.
+1. **Sensor** gets text (share sheet, text-selection menu, or the notification listener) or a URL.
 2. **`Checker`** (one background thread) passes it to the analyzer. The UI thread never scores.
 3. **`TextAnalyzer`**: `TextFeatures.extract` (NFKC, lowercase, de-obfuscate links, link-class and
    number tags, digit collapse) → char 2–5-grams + tags → `TextModel` (TF-IDF + logistic regression)
@@ -49,6 +49,24 @@ unless the user donates a message on purpose. Everything below is sized for budg
 **Budgets** (plan targets): model ≤ 3 MB (now 0.88 MB), p95 ≤ 50 ms per message on a budget phone
 (desktop JVM p95 is under 5 ms in `TextModelTest`; phone timing still to be measured), cold model load
 off the main thread (`Checker.preload`).
+
+### 2a. Auto-check (notification listener)
+
+- `AaguNotificationListener` reads new notifications from messaging apps the user turned on
+  (`AutoCheckSettings.SUPPORTED`: SMS apps, WhatsApp, Telegram, Truecaller, Gmail, Signal and others).
+- `NotificationText.pick` (core) takes the newest MessagingStyle message, else big text, else text.
+- `AlertPolicy` (core): each text scored once per 30 min (apps re-post the same notification),
+  alerts only on the HIGH band, at most one alert per conversation per 30 min. Bounded memory, nothing saved.
+- HIGH → `Alerts.postHigh`: heads-up notification, private on the lock screen; tapping opens the result screen.
+- Setup screen: alerts permission, notification access (with the Android 13+ "restricted settings"
+  hint for sideloaded installs), master pause switch, per-app switches.
+- **Android 15 hidden text.** Google's notification assistant can mark message notifications as
+  sensitive; third-party listeners then get the system placeholder instead of the text. Aagu
+  recognises the placeholder (looked up from framework resources, so it matches the phone's language),
+  never scores it, and switches the home card and setup screen to "Android is hiding message text".
+  On the Android 15 emulator **every** SMS was hidden while the assistant was on; with it off, the full
+  flow worked (scam SMS → HIGH alert → result screen). Behaviour on real phones (Pixel, Samsung,
+  Xiaomi, Realme) is unverified.
 
 ## 3. Model contract (Python ⇄ Kotlin)
 
@@ -120,4 +138,7 @@ collect (consented) → clean.py → label (2 annotators) → validate.py → bu
 - Real Indian legit messages and real Telugu scams: none yet; collection tooling is ready.
 - Cross-source false alarms are high (15–44% on unseen sources); single-message chat scams look like chat.
 - Not yet run on a physical phone; phone latency and memory unmeasured.
-- UI is a placeholder until the branded interface is built from the landing page.
+- Auto-check may be blind on Android 15+ phones that hide sensitive notification text (seen on the
+  emulator). Needs a real-phone test; share-to-check is the fallback.
+- Notifications show only a preview of long messages, so auto-check sees partial text.
+- Screen text is English only; Telugu strings need a native speaker. Fonts are system fonts.

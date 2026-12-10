@@ -1,18 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aagu</string>
+    <string name="app_name">Aagu AI</string>
     <string name="process_text_label">Check with Aagu</string>
-    <string name="empty_hint">Share a message or link to Aagu, or select text and choose \"Check with Aagu\".</string>
-    <string name="checking">Checking on your phone…</string>
-    <string name="check_failed">Could not check this message. Nothing left your phone.</string>
-    <string name="verdict_scam">Looks like a scam. Stop: do not click, call or pay.</string>
-    <string name="verdict_ok">No scam signs found. Still never share an OTP or PIN.</string>
-    <string name="reasons_header">Why:</string>
-    <string name="helpline">Lost money? Call 1930 or report at cybercrime.gov.in.</string>
-    <string name="footer">Checked on this phone by %1$s (score %2$d/100). Nothing was sent anywhere.</string>
+    <string name="tagline">Stop before you pay.</string>
+    <string name="brand_a11y">Aagu AI</string>
 
+    <!-- Home -->
+    <string name="home_kicker">Scam checker for India</string>
+    <string name="home_title">Got a message that feels off?</string>
+    <string name="home_lead">Share it to Aagu from your messages, WhatsApp or browser. Or paste it here.</string>
+    <string name="paste_hint">Paste a message or link</string>
+    <string name="check_button">Check it</string>
+    <string name="how_title">How to share</string>
+    <string name="how_steps">1.  Long-press the message\n2.  Tap Share\n3.  Pick Aagu AI</string>
+    <string name="lang_en">English</string>
+    <string name="lang_hinglish">Hinglish</string>
+    <string name="lang_te_latn">Telugu in English letters</string>
+    <string name="lang_te">Telugu script: coming soon</string>
+    <string name="privacy_title">Checked on this phone</string>
+    <string name="privacy_body">Nothing uploaded. No account. No sign-in.</string>
+    <string name="help_title">Lost money to a scam?</string>
+    <string name="help_body">Call 1930 or report at cybercrime.gov.in.</string>
+    <string name="call_1930">Call 1930</string>
+    <string name="report_online">Report online</string>
+
+    <!-- Checking -->
+    <string name="checking_title">Checking on this phone</string>
+    <string name="check_words">Words and pressure</string>
+    <string name="check_link">The link</string>
+    <string name="check_numbers">Numbers and amounts</string>
+
+    <!-- Result -->
+    <string name="band_high">High risk</string>
+    <string name="band_mid">Be careful</string>
+    <string name="band_low">Low risk</string>
+    <string name="meter_low">Low</string>
+    <string name="meter_mid">Medium</string>
+    <string name="meter_high">High</string>
+    <string name="reasons_title">Why</string>
+    <string name="no_reasons">No scam signs found in the words, link or numbers.</string>
+    <string name="next_title">What to do</string>
+    <string name="next_high">Don\'t tap the link, call back, or share an OTP or PIN. Call your bank on the number on your card or in its official app.</string>
+    <string name="next_mid">Be careful. Don\'t share an OTP or PIN. Check with the sender on a number you already trust before you act.</string>
+    <string name="next_low">No scam signs found. Still never share an OTP or PIN, and stop if anything asks you to pay.</string>
+    <string name="your_message">The message you checked</string>
+    <string name="check_another">Check another message</string>
+    <string name="done">Done</string>
+    <string name="disclaimer">Aagu can miss scams. When unsure, stop and ask someone you trust.</string>
+    <string name="footer">Checked on this phone by %1$s. Nothing was sent anywhere.</string>
+    <string name="check_failed">Could not check this message. Nothing left your phone.</string>
+    <string name="risk_a11y">%1$s. Risk score %2$d out of 100.</string>
+
+    <!-- Reasons (Reason codes in aagu-core) -->
     <string name="reason_scam_wording">Wording matches known scam messages</string>
-    <string name="reason_link_lookalike">Link imitates a bank or brand</string>
+    <string name="reason_link_lookalike">Link only looks like a bank\'s or brand\'s</string>
     <string name="reason_link_shortened">Shortened link hides where it really goes</string>
     <string name="reason_link_ip">Link points to a bare IP address</string>
     <string name="reason_link_apk">Link downloads an app file (APK)</string>
@@ -20,4 +61,35 @@
     <string name="reason_link_unknown">Link goes to an unknown website</string>
     <string name="reason_mobile_number">Asks you to contact a personal mobile number</string>
     <string name="reason_link_official">Link goes to an official bank or government site</string>
+
+    <!-- Auto-check -->
+    <string name="home_auto_title">Auto-check new messages</string>
+    <string name="home_auto_off">Off. Aagu can warn you when a new message looks like a scam, without you sharing it.</string>
+    <string name="home_auto_on">On. Aagu checks new messages on this phone and warns you about high-risk ones.</string>
+    <string name="home_auto_setup">Set up auto-check</string>
+    <string name="home_auto_manage">Manage auto-check</string>
+    <string name="auto_kicker">Auto-check</string>
+    <string name="auto_title">Warn me about scam messages</string>
+    <string name="auto_lead">Aagu reads new message notifications, checks each one on this phone, and warns you only when one looks like a scam.</string>
+    <string name="auto_promises">•  Checked on this phone. Messages are never uploaded or saved.\n•  Alerts only for high-risk messages.\n•  Pause it any time, or choose which apps below.\n•  Aagu sees only what the notification shows, so long messages may be cut short.</string>
+    <string name="auto_step1">1. Allow Aagu alerts</string>
+    <string name="auto_step1_button">Allow alerts</string>
+    <string name="auto_step2">2. Allow notification access</string>
+    <string name="auto_step2_button">Open settings</string>
+    <string name="auto_step2_manage">Manage access</string>
+    <string name="auto_done">Done</string>
+    <string name="auto_not_yet">Not allowed yet</string>
+    <string name="auto_restricted_hint">If Android says this setting is restricted: open App info for Aagu AI, tap ⋮, choose \"Allow restricted settings\", then try again.</string>
+    <string name="auto_master">Auto-check is on</string>
+    <string name="auto_apps_title">Apps to check</string>
+    <string name="auto_no_apps">None of the supported messaging apps are installed.</string>
+    <string name="channel_high">Scam alerts</string>
+    <string name="channel_high_desc">Warnings when a new message looks like a scam.</string>
+    <string name="alert_title">This message looks like a scam</string>
+    <string name="alert_body">Message from %1$s in %2$s. Don\'t tap links, call back or share an OTP. Tap to see why.</string>
+    <string name="alert_body_app">New message in %1$s. Don\'t tap links, call back or share an OTP. Tap to see why.</string>
+    <string name="alert_public">Open Aagu to see the warning.</string>
+    <string name="home_auto_blind">On, but Android is hiding message text from Aagu on this phone, so auto-check cannot see your messages. Share suspicious messages to Aagu instead.</string>
+    <string name="auto_blind_title">Android is hiding message text from Aagu</string>
+    <string name="auto_blind_body">This phone\'s notification protection shows Aagu only \"Sensitive notification content hidden\", so auto-check cannot see your messages. Sharing a message to Aagu still works. Some phones let you change this under Settings › Notifications.</string>
 </resources>

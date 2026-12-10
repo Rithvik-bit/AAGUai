@@ -126,6 +126,30 @@ class TextModelTest {
     }
 
     @Test
+    fun `bands map verdicts to Low, Medium and High`() {
+        // Hand-written probes, not real messages.
+        val a = TextAnalyzer(model)
+        assertEquals(
+            RiskBand.HIGH,
+            a.check("Dear customer your SBI account will be blocked today. Update KYC now: http://sbi-kyc-update.xyz/login").band(),
+        )
+        assertEquals(RiskBand.LOW, a.check("Your OTP for login is 482913. Do not share it with anyone.").band())
+        assertEquals(RiskBand.LOW, a.check("See you at 6 near the bus stand").band())
+        val shortLink = a.check("photos from the trip bit.ly/3xYz")
+        assertTrue(shortLink.band() >= RiskBand.MEDIUM, "short link band ${shortLink.band()}")
+        assertEquals(RiskBand.HIGH, a.check("See you at 6").band(RiskLevel.CRITICAL))
+    }
+
+    @Test
+    fun `meter thumb stays inside its band zone`() {
+        for (s in listOf(0f, 0.2f, 0.35f, 0.49f, 0.5f, 0.8f, 1f)) {
+            assertTrue(meterPosition(RiskBand.LOW, s) in 0f..0.33f)
+            assertTrue(meterPosition(RiskBand.MEDIUM, s) in 0.34f..0.66f)
+            assertTrue(meterPosition(RiskBand.HIGH, s) in 0.67f..1f)
+        }
+    }
+
+    @Test
     fun `official link alone is not suspicious`() {
         val e = UrlAnalyzer.toEvent("https://sbi.bank.in/login", "system", 0L)
         assertTrue(e.score < 0.5f && e.reasons.isEmpty())

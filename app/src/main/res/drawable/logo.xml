@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aagu mark from the landing page: blue arch + navy triangle (viewBox 30x28). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp" android:height="32dp" android:viewportWidth="30" android:viewportHeight="28">
+    <path android:pathData="M3.5,24C7.5,16 11,5.5 16,4.6C19.5,4 22.5,7.5 26.5,24"
+        android:strokeColor="#278BFA" android:strokeWidth="4.4" android:strokeLineCap="round" />
+    <path android:pathData="M15.5,13.5L21,24.5L10,24.5Z" android:fillColor="#0B63D6"
+        android:strokeColor="#0B63D6" android:strokeWidth="1" android:strokeLineJoin="round" />
+</vector>

@@ -26,6 +26,39 @@ data class TextVerdict(
     val modelName: String,
 )
 
+/** The three-step scale users see (Low / Medium / High), as on the landing page. */
+enum class RiskBand { LOW, MEDIUM, HIGH }
+
+private val RISKY_LINK_REASONS = setOf(
+    Reason.LINK_LOOKALIKE, Reason.LINK_SHORTENED, Reason.LINK_IP, Reason.LINK_APK, Reason.LINK_CHEAP_DOMAIN,
+)
+
+/** Score at or above which a not-suspicious message still shows Medium. */
+const val MEDIUM_SCORE = 0.35f
+
+/**
+ * Maps a verdict (and, when known, the engine's chain level) to the user-facing band:
+ * suspicious wording or a HIGH/CRITICAL chain -> HIGH; a risky link or a borderline score -> MEDIUM.
+ */
+fun TextVerdict.band(engineLevel: ai.aagu.core.RiskLevel = ai.aagu.core.RiskLevel.SAFE): RiskBand = when {
+    isSuspicious || engineLevel >= ai.aagu.core.RiskLevel.HIGH -> RiskBand.HIGH
+    reasons.any { it in RISKY_LINK_REASONS } || score >= MEDIUM_SCORE -> RiskBand.MEDIUM
+    else -> RiskBand.LOW
+}
+
+/**
+ * Where the meter thumb sits (0..1). The meter has three equal zones; the thumb always lands in its
+ * band's zone (a short link can make a low-scoring message MEDIUM), moving within it by score.
+ */
+fun meterPosition(band: RiskBand, score: Float): Float {
+    val s = score.coerceIn(0f, 1f)
+    return when (band) {
+        RiskBand.LOW -> 0.03f + 0.27f * (s / MEDIUM_SCORE).coerceAtMost(1f)
+        RiskBand.MEDIUM -> 0.40f + 0.20f * ((s - MEDIUM_SCORE) / (0.5f - MEDIUM_SCORE)).coerceIn(0f, 1f)
+        RiskBand.HIGH -> 0.70f + 0.27f * ((s - 0.5f) / 0.5f).coerceIn(0f, 1f)
+    }
+}
+
 /**
  * Text sensor analyzer: message -> verdict -> [ScamEvent] for the RiskEngine.
  * Pure and thread-safe; share one instance.

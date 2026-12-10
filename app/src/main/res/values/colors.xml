@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand tokens from design/landing/index.html -->
+<resources>
+    <color name="navy">#071426</color>
+    <color name="blue">#278BFA</color>
+    <color name="signal">#0B63D6</color>
+    <color name="ice">#58B8FF</color>
+    <color name="soft">#EAF3FF</color>
+    <color name="ink2">#3B4B61</color>
+    <color name="line">#DCE6F2</color>
+    <color name="surface">#F6F9FD</color>
+    <color name="white">#FFFFFF</color>
+    <color name="risk_low">#0E7A55</color>
+    <color name="risk_mid">#E59A12</color>
+    <color name="risk_high">#B42318</color>
+    <color name="risk_low_bg">#E4F4EC</color>
+    <color name="risk_mid_bg">#FDF1DC</color>
+    <color name="risk_high_bg">#FDE7E7</color>
+    <color name="risk_high_ink">#8E1B12</color>
+    <color name="risk_mid_ink">#7A4D00</color>
+    <color name="risk_low_ink">#0A5A3F</color>
+</resources>
