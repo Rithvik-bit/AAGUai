@@ -27,7 +27,7 @@ from scipy import sparse
 from scipy.optimize import minimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from features import MAX_TOKEN, N_MAX, N_MIN, char_ngrams  # noqa: E402
+from features import FEATURES_VERSION, MAX_TOKEN, N_MAX, N_MIN, char_ngrams  # noqa: E402
 
 MODEL_NAME = "aagu1.o"
 MIN_DF = 3
@@ -178,6 +178,7 @@ def main() -> None:
     model = {
         "name": MODEL_NAME,
         "kind": "char-ngram-tfidf-logreg",
+        "features_version": FEATURES_VERSION,
         "created": str(date.today()),
         "features": {"n_min": N_MIN, "n_max": N_MAX, "max_token": MAX_TOKEN,
                      "tf": "1+ln(count)", "norm": "l2", "spec": "ml/features.py docstring"},

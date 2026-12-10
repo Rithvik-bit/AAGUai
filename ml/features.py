@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
+FEATURES_VERSION = 2  # bump on any change below; core/ refuses a model built for another version
 N_MIN, N_MAX = 2, 5
 MAX_TOKEN = 40
 

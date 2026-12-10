@@ -10,4 +10,10 @@ Pure Kotlin (no Android dependency), so it tests on any JVM and can ship later a
 gradle :core:test   # unit tests + replays every bench/scenarios file
 ```
 
-Next: text and URL analyzers that load the exported baseline weights from `ml/`.
+- `text/TextFeatures`: Kotlin port of `ml/features.py` (feature spec v2).
+- `text/TextModel`: loads `aagu1o.model.tsv` (bundled resource, 0.88 MB), refuses other feature versions.
+- `text/Analyzers`: `TextAnalyzer` (message -> TEXT event with links and reason codes), `UrlAnalyzer` (rule-based URL event).
+- `TextModelTest`: parity with Python (probes committed; 3,000 corpus rows when `data/raw/parity_corpus.tsv` exists), engine chain, latency.
+
+Regenerate the model and fixtures after training: `python -I ml/export_mobile.py ml/models/aagu1.o/model.json`.
+Architecture: `docs/ARCHITECTURE.md`.

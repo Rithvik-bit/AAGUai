@@ -3,6 +3,21 @@
     <string name="app_name">Aagu</string>
     <string name="process_text_label">Check with Aagu</string>
     <string name="empty_hint">Share a message or link to Aagu, or select text and choose \"Check with Aagu\".</string>
-    <string name="received_header">Received text</string>
-    <string name="no_model_yet">Scam check comes in a later version. Nothing left this phone.</string>
+    <string name="checking">Checking on your phone…</string>
+    <string name="check_failed">Could not check this message. Nothing left your phone.</string>
+    <string name="verdict_scam">Looks like a scam. Stop: do not click, call or pay.</string>
+    <string name="verdict_ok">No scam signs found. Still never share an OTP or PIN.</string>
+    <string name="reasons_header">Why:</string>
+    <string name="helpline">Lost money? Call 1930 or report at cybercrime.gov.in.</string>
+    <string name="footer">Checked on this phone by %1$s (score %2$d/100). Nothing was sent anywhere.</string>
+
+    <string name="reason_scam_wording">Wording matches known scam messages</string>
+    <string name="reason_link_lookalike">Link imitates a bank or brand</string>
+    <string name="reason_link_shortened">Shortened link hides where it really goes</string>
+    <string name="reason_link_ip">Link points to a bare IP address</string>
+    <string name="reason_link_apk">Link downloads an app file (APK)</string>
+    <string name="reason_link_cheap_domain">Link uses a cheap, throwaway domain</string>
+    <string name="reason_link_unknown">Link goes to an unknown website</string>
+    <string name="reason_mobile_number">Asks you to contact a personal mobile number</string>
+    <string name="reason_link_official">Link goes to an official bank or government site</string>
 </resources>
