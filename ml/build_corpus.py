@@ -9,6 +9,8 @@ Inputs (downloaded by hand, see data/SOURCES.md; data/raw is git-ignored):
   indiascam9_train.jsonl  ArnabSaha1996/indiascam-9 train split, CC BY 4.0, LLM-written
   bolewara.json           bolewara/hinglish-scam-text-dataset, CC BY 4.0, UCI + hand-written
   lang14.csv              anmolshrivastav/scam_ham_india_14_languages, MIT (card), generated
+  reddit_mms/*.csv        mobile-scam-analysis/mms-characterization, CC BY 4.0, real Reddit-reported
+                          scam screenshots (OCR text; scam-only; capped at REDDIT_CAP rows)
 
 Output columns: text, label (scam|legit), source, language, origin (real|synthetic|mixed), group.
 `group` is the near-duplicate key; the trainer splits on it so copies never straddle train and test.
@@ -105,7 +107,56 @@ def load_lang14(d: Path):
                    LANG14.get(lang, "mixed"), "synthetic")
 
 
-LOADERS = [load_uci, load_scam_ham_india, load_ridham, load_indiascam9, load_bolewara, load_lang14]
+REDDIT_CAP = 30_000  # keep training time sane; balanced weights stop it swamping other scam sources
+REDDIT_MAX_CHARS = 500  # longer screenshots are cut, not dropped (dropping them hurt: see ml/README.md)
+_OCR_JUNK = re.compile(r"[©®|«»¥€“”‘’•·~^_=<>{}\[\]\\]+")
+_STRAY = re.compile(r"(?<!\S)[^\w\s]{1,3}(?!\S)")
+_CLOCK = re.compile(r"^\s*(?:\d{1,2}[:.]\d{2}\s*(?:am|pm)?\s*)+", re.I)
+
+
+def clean_ocr(text: str) -> str | None:
+    """Light clean-up of screenshot OCR text; None if it looks like noise."""
+    t = _CLOCK.sub("", _OCR_JUNK.sub(" ", text))
+    t = _STRAY.sub(" ", t)  # lone OCR symbols such as "&", "@", ")" would become fake scam signals
+    t = re.sub(r"\s+", " ", t).strip()[:REDDIT_MAX_CHARS]
+    if len(t) < 30:
+        return None
+    words = t.split(" ")
+    real = sum(1 for w in words if re.fullmatch(r"[A-Za-z][a-z'’]{2,}[.,!?:]?", w))
+    if real / len(words) < 0.5:  # mostly OCR debris
+        return None
+    return t
+
+
+def load_reddit(d: Path):
+    """mobile-scam-analysis/mms-characterization (CC BY 4.0): Reddit-reported scam screenshots, OCR'd.
+
+    Columns (no header except pt1): 0 = extracted text, 3 = timestamp; others unused.
+    Every row is a user-reported scam (not independently verified); there are no legit rows.
+    """
+    import random
+    csv.field_size_limit(10**8)
+    texts = []
+    for p in sorted((d / "reddit_mms").glob("scam_data_pt*.csv")):
+        with open(p, encoding="utf-8", errors="replace") as f:
+            for row in csv.reader(f):
+                if len(row) < 7 or row[0] == "Extracted Text":
+                    continue
+                t = clean_ocr(row[0])
+                if t:
+                    texts.append(t)
+    keys, uniq = set(), []
+    for t in texts:
+        k = group_key(t)
+        if k and k not in keys:
+            keys.add(k); uniq.append(t)
+    print(f"  reddit: {len(texts)} usable after OCR filter, {len(uniq)} distinct, keeping {min(REDDIT_CAP, len(uniq))}")
+    random.Random(7).shuffle(uniq)
+    for t in uniq[:REDDIT_CAP]:
+        yield t, "scam", "reddit_mms", "en", "real"
+
+
+LOADERS = [load_uci, load_scam_ham_india, load_ridham, load_indiascam9, load_bolewara, load_lang14, load_reddit]
 
 
 def build(d: Path) -> list[dict[str, str]]:

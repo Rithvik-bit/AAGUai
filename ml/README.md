@@ -21,7 +21,10 @@ python -m venv .venv; .\.venv\Scripts\python.exe -m pip install numpy scipy pyte
 ```
 
 - `features.py`: normalisation + char 2–5-gram spec that Kotlin must match (tests in `ml/tests`).
-- `build_corpus.py`: merges 6 sources, dedups on a digit-masked key, drops templated slices.
+- `build_corpus.py`: merges 7 sources (incl. 30k OCR-cleaned Reddit scam screenshots), dedups on a digit-masked key, drops templated slices.
 - `train.py`: TF-IDF + logistic regression in numpy/scipy (scikit-learn DLLs are blocked here),
   threshold set for ≤1% false alarms on validation, leave-one-source-out evaluation.
 - Output: `ml/models/aagu1.o/model.json` (weights) and `report.json` (metrics).
+- Reddit experiment (2026-12-11): keeping only screenshots ≤320 chars raised false alarms on unseen
+  real chat (UCI held out: 12.5% → 21.9%), because short screenshots are mostly chat openers. Kept
+  long screenshots cut at 500 chars, plus removal of lone OCR symbols (`&`, `@`, `)`).
