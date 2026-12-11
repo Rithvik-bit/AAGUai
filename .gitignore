@@ -8,3 +8,9 @@ __pycache__/
 # raw, uncleaned messages never get committed
 data/raw/*
 !data/raw/.gitkeep
+
+# local Python env
+.venv/
+
+# AAGU dataset pack: downloaded and generated corpora stay local (review required)
+AAGU_dataset/full_data_review_required/

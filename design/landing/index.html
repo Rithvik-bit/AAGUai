@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aagu AI · Stop before you pay.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Fraunces:ital,opsz,wght@1,9..144,400..700&family=Inter+Tight:wght@400;500;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071426; --blue:#278BFA; --signal:#0B63D6; --ice:#58B8FF; --soft:#EAF3FF;
+  --ink2:#3B4B61; --line:#DCE6F2; --low:#0E7A55; --mid:#E59A12; --high:#B42318;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--navy);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--signal)} a:hover{color:var(--navy)}
+.wm{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.01em}
+.wm b{color:var(--blue);font-weight:800}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,230,242,.7)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-size:20px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+nav ul a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .4s var(--ease),background .3s}
+.btn:hover{background:var(--signal);color:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--navy);background:transparent;color:var(--navy)}
+
+/* back type layer */
+.backtype{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.backtype span{font-family:Anybody,sans-serif;font-weight:900;font-variation-settings:'wdth' var(--wd,120);font-size:clamp(120px,22vw,360px);letter-spacing:-.02em;color:var(--soft);white-space:nowrap;transform:skewX(var(--skew,0deg));transition:opacity .6s var(--ease);opacity:0;position:absolute}
+.backtype span.on{opacity:1}
+
+/* stage + device layer */
+.device-layer{position:fixed;inset:0;z-index:5;pointer-events:none;perspective:1800px;perspective-origin:50% 45%}
+.rig{position:absolute;left:50%;top:50%;width:var(--pw);height:calc(var(--pw)*2.1);margin-left:calc(var(--pw)/-2);margin-top:calc(var(--pw)*-1.05);transform-style:preserve-3d;will-change:transform}
+.shadow{position:absolute;left:50%;top:50%;width:calc(var(--pw)*1.1);height:calc(var(--pw)*.16);margin-left:calc(var(--pw)*-.55);border-radius:50%;background:radial-gradient(closest-side,rgba(7,20,38,.34),rgba(7,20,38,.12) 55%,transparent);filter:blur(12px);will-change:transform,opacity}
+.phone{position:absolute;inset:0;transform-style:preserve-3d;--r:calc(var(--pw)*.13)}
+/* side walls: stacked metal slices give real thickness when the phone turns */
+.slice{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(90deg,#8d98a8,#dfe5ec 18%,#a9b3c0 50%,#e8edf2 82%,#7d8898)}
+/* back glass + camera bump */
+.back{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(160deg,#1f3150,#0b1830 55%,#132542);transform:translateZ(calc(var(--pw)*-.075)) rotateY(180deg);backface-visibility:hidden}
+.back .bump{position:absolute;top:6%;left:8%;width:36%;height:18%;border-radius:calc(var(--pw)*.07);background:linear-gradient(150deg,#2a3d5e,#0d1a31);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.back .bump i{position:absolute;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4c66,#05070c 60%);box-shadow:0 0 0 3px #1a2740,0 0 0 4px rgba(255,255,255,.12)}
+.back .bump i:nth-child(1){top:10%;left:10%}.back .bump i:nth-child(2){bottom:10%;left:10%}.back .bump i:nth-child(3){top:30%;right:10%;width:22%}
+.btnk{position:absolute;right:calc(var(--pw)*-.012);width:calc(var(--pw)*.02);border-radius:3px;background:linear-gradient(90deg,#c9d1db,#f4f6f9 50%,#9aa5b3);transform:translateZ(calc(var(--pw)*-.037))}
+.btnk.p{top:30%;height:9%}.btnk.v{top:15%;height:13%}
+/* front: aluminium frame, black glass bezel, screen */
+.body{position:absolute;inset:0;border-radius:var(--r);padding:calc(var(--pw)*.012);background:linear-gradient(135deg,#f1f4f8,#aeb8c5 22%,#e9edf2 45%,#8f9aa9 70%,#dfe4ea);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.2);backface-visibility:hidden}
+.bezel{width:100%;height:100%;border-radius:calc(var(--r) - var(--pw)*.012);background:#05080e;padding:calc(var(--pw)*.026);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.screen{position:relative;width:100%;height:100%;border-radius:calc(var(--r) - var(--pw)*.04);overflow:hidden;background:#F6F9FD;box-shadow:inset 0 0 calc(var(--pw)*.02) rgba(0,0,0,.18)}
+.status{position:absolute;top:0;left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--pw)*.03) calc(var(--pw)*.07) 0;font-size:calc(var(--pw)*.037);font-weight:600;color:var(--navy)}
+.status .ic{display:flex;gap:calc(var(--pw)*.014);align-items:center}
+.status .ic b{display:block;width:calc(var(--pw)*.05);height:calc(var(--pw)*.026);border-radius:2px;border:1.5px solid currentColor;position:relative}
+.status .ic b::after{content:"";position:absolute;inset:1px;right:30%;background:currentColor;border-radius:1px}
+.status .ic s{display:block;width:calc(var(--pw)*.034);height:calc(var(--pw)*.026);background:currentColor;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.cam{position:absolute;top:calc(var(--pw)*.03);left:50%;width:calc(var(--pw)*.04);height:calc(var(--pw)*.04);margin-left:calc(var(--pw)*-.02);border-radius:50%;background:radial-gradient(circle at 35% 35%,#2c3a52,#000 62%);box-shadow:0 0 0 2px #0a0f18;z-index:9}
+.sheen{position:absolute;inset:0;border-radius:var(--r);pointer-events:none;transform:translateZ(1px);backface-visibility:hidden;
+  background:
+    linear-gradient(calc(115deg + var(--ry,0) * 30deg),rgba(255,255,255,0) calc(28% + var(--ry,0) * 18%),rgba(255,255,255,.22) calc(40% + var(--ry,0) * 18%),rgba(255,255,255,0) calc(52% + var(--ry,0) * 18%)),
+    linear-gradient(180deg,rgba(255,255,255,calc(.07 + var(--rx,0) * .08)),rgba(255,255,255,0) 30%);
+  mix-blend-mode:screen}
+.ring{position:absolute;left:50%;top:50%;width:calc(var(--pw)*1.9);height:calc(var(--pw)*1.9);margin:calc(var(--pw)*-.95) 0 0 calc(var(--pw)*-.95);border-radius:50%;border:2px solid var(--blue);opacity:0;transform:scale(1.6);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(39,139,250,.45)}
+.device-layer.private .ring{opacity:1;transform:scale(1)}
+
+/* screen views */
+.view{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .6s var(--ease);font-size:calc(var(--pw)*.043)}
+.view.on{opacity:1;transform:none}
+.appbar{display:flex;align-items:center;gap:8px;padding:calc(var(--pw)*.12) calc(var(--pw)*.06) calc(var(--pw)*.04);border-bottom:1px solid var(--line);background:#fff}
+.appbar .av{width:2.2em;height:2.2em;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--signal);font-size:.85em}
+.appbar .t{font-weight:600}
+.appbar .s{font-size:.78em;color:var(--ink2)}
+.pad{padding:calc(var(--pw)*.06)}
+.tag{display:inline-block;font-size:.72em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:.25em .7em}
+.bubble{margin-top:.8em;background:#fff;border:1px solid var(--line);border-radius:1em 1em 1em .3em;padding:.9em 1em;line-height:1.45;box-shadow:0 6px 18px -12px rgba(7,20,38,.3)}
+.bubble .w{border-radius:.25em;transition:background .25s,color .25s}
+.bubble .w.hit{background:#FDE7E7;color:var(--high);font-weight:600}
+.bubble .lnk{color:var(--signal);text-decoration:underline}
+.sheet{margin-top:auto;background:#fff;border-radius:1.2em 1.2em 0 0;box-shadow:0 -10px 30px -12px rgba(7,20,38,.25);padding:1em 1em 1.6em;transform:translateY(var(--sheetY,100%));transition:transform .7s var(--ease)}
+.view.on .sheet{--sheetY:0%}
+.sheet .grip{width:2.6em;height:.3em;border-radius:9px;background:var(--line);margin:0 auto .9em}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;text-align:center;font-size:.8em;color:var(--ink2)}
+.apps i{display:block;width:2.6em;height:2.6em;margin:0 auto .35em;border-radius:.8em;background:var(--soft)}
+.apps .me i{background:var(--navy);display:grid;place-items:center}
+.apps .me{color:var(--navy);font-weight:700}
+.apps .me i{box-shadow:0 0 0 0 rgba(39,139,250,.5);animation:tap 1.6s var(--ease) infinite}
+@keyframes tap{0%{box-shadow:0 0 0 0 rgba(39,139,250,.55)}70%{box-shadow:0 0 0 .9em rgba(39,139,250,0)}100%{box-shadow:0 0 0 0 rgba(39,139,250,0)}}
+.scanbox{position:relative;overflow:hidden;border-radius:1em}
+.scanline{position:absolute;left:0;right:0;height:2.2em;top:calc(var(--scan,0) * 100% - 1.1em);background:linear-gradient(180deg,rgba(39,139,250,0),rgba(39,139,250,.22),rgba(39,139,250,0));border-bottom:2px solid var(--blue);pointer-events:none}
+.checks{margin-top:1em;display:flex;flex-direction:column;gap:.55em;font-size:.9em}
+.checks div{display:flex;align-items:center;gap:.5em;color:var(--ink2)}
+.checks div::before{content:"";width:.9em;height:.9em;border-radius:50%;border:2px solid var(--line);flex:none;transition:all .3s}
+.checks div.done{color:var(--navy)}
+.checks div.done::before{background:var(--blue);border-color:var(--blue)}
+.verdict{border-radius:1em;background:#FDE7E7;padding:1em;color:#8E1B12}
+.verdict h4{margin:0;font-family:Anybody,sans-serif;font-size:1.35em;font-weight:800;color:var(--high)}
+.meter{margin-top:.7em;height:.55em;border-radius:9px;background:linear-gradient(90deg,var(--low),var(--mid),var(--high));position:relative}
+.meter i{position:absolute;top:50%;left:calc(var(--risk,0) * 100%);width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.meter-l{display:flex;justify-content:space-between;font-size:.72em;margin-top:.35em;color:#8E1B12}
+.reasons{margin:.9em 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5em;font-size:.9em}
+.reasons li{display:flex;gap:.5em;opacity:0;transform:translateX(8px);transition:all .45s var(--ease)}
+.reasons li.on{opacity:1;transform:none}
+.reasons li::before{content:"!";flex:none;width:1.3em;height:1.3em;border-radius:50%;background:var(--high);color:#fff;font-weight:800;font-size:.8em;display:grid;place-items:center}
+.next{margin-top:auto;background:var(--navy);color:#fff;border-radius:1em;padding:.9em 1em;font-size:.88em;line-height:1.45}
+.next b{color:var(--ice)}
+.lock{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6em}
+.lock .ic{width:4.2em;height:4.2em;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.lock h4{margin:0;font-family:Anybody,sans-serif;font-size:1.25em}
+.lock p{margin:0;color:var(--ink2);line-height:1.45}
+.home h4{font-family:Anybody,sans-serif;font-size:1.4em;margin:.2em 0 .4em;line-height:1.2}
+.home .card{background:#fff;border:1px solid var(--line);border-radius:1em;padding:.9em 1em;margin-top:.6em;line-height:1.4;color:var(--ink2)}
+
+/* content */
+main{position:relative;z-index:10}
+.stage{position:relative}
+.stage+.stage{margin-top:-100vh}
+.panel{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s linear .45s}
+.panel.active{opacity:1;visibility:visible;transition:opacity .45s var(--ease)}
+.panel{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:96px clamp(20px,6vw,96px) 40px}
+.copy{max-width:520px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin:0 0 18px}
+h1,h2{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:'wdth' 112;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,6vw,84px);line-height:1.02}
+h2{font-size:clamp(34px,4.2vw,58px);line-height:1.06}
+h1 em,h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:600;letter-spacing:-.02em;color:var(--blue)}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink2);margin:22px 0 0}
+.copy .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.copy .fine{font-size:14px;color:var(--ink2);margin-top:18px}
+.copy ul.pts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:12px}
+.copy ul.pts li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5}
+.copy ul.pts li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.panel.in .reveal{opacity:1;transform:none}
+.panel.in .reveal:nth-child(2){transition-delay:.06s}.panel.in .reveal:nth-child(3){transition-delay:.12s}.panel.in .reveal:nth-child(4){transition-delay:.18s}.panel.in .reveal:nth-child(5){transition-delay:.24s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:14px;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--navy);font-weight:500}
+.step{font-family:Anybody,sans-serif;font-variation-settings:'wdth' 120;font-weight:800;font-size:14px;color:var(--ink2);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.step i{display:inline-block;width:36px;height:2px;background:var(--blue)}
+
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.spec div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.85)}
+.spec b{display:block;font-family:Anybody,sans-serif;font-variation-settings:'wdth' 110;font-size:20px;font-weight:800}
+.spec span{font-size:13px;color:var(--ink2)}
+.pipe{display:flex;flex-direction:column;gap:.45em;font-size:.86em}
+.pipe div{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;background:#fff;border:1px solid var(--line);border-radius:.8em;padding:.55em .8em;opacity:.35;transition:opacity .35s,border-color .35s}
+.pipe div.on{opacity:1;border-color:var(--blue)}
+.pipe code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--signal)}
+footer{position:relative;z-index:10;background:var(--navy);color:#C9DBF2;padding:72px clamp(20px,6vw,96px) 40px}
+footer .big{font-family:Anybody,sans-serif;font-variation-settings:'wdth' 140;font-weight:900;font-size:clamp(56px,12vw,180px);line-height:.9;color:#fff;letter-spacing:-.02em}
+footer .big b{color:var(--ice)}
+footer .help{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(201,219,242,.2);padding-top:28px;font-size:15px;line-height:1.6}
+footer a{color:#fff}
+footer .help strong{color:#fff;font-size:18px}
+
+/* mobile: phone sits low, copy high */
+@media (max-width:860px){
+  .spec{display:none}
+  nav ul{display:none}
+  .panel{align-items:flex-start;padding-top:92px}
+  .copy{max-width:none}
+  h1{font-size:40px} h2{font-size:30px}
+  .lead{font-size:16px;margin-top:14px}
+  .chips,.copy .fine{display:none}
+  .copy ul.pts{margin-top:14px;gap:8px}.copy ul.pts li{font-size:14px}
+  .stage[data-stage="hero"] .chips{display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .view,.sheet,.reasons li,.ring{transition:none}
+  .apps .me i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="brand wm" href="#top" aria-label="Aagu AI home">
+    <svg width="34" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M3.5 24C7.5 16 11 5.5 16 4.6C19.5 4 22.5 7.5 26.5 24" fill="none" stroke="#278BFA" stroke-width="4.4" stroke-linecap="round"/><polygon points="15.5,13.5 21,24.5 10,24.5" fill="#0B63D6" stroke="#0B63D6" stroke-width="1" stroke-linejoin="round"/></svg>
+    <span>AAGU <b>AI</b></span>
+  </a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#private">Privacy</a></li>
+    <li><a href="#beta">Early preview</a></li>
+  </ul>
+  <a class="btn" href="#beta">Join the beta</a>
+</nav>
+
+<div class="backtype" aria-hidden="true">
+  <span data-for="hero">PAUSE</span>
+  <span data-for="receive">WAIT.</span>
+  <span data-for="share">SHARE</span>
+  <span data-for="check">CHECK</span>
+  <span data-for="answer">KNOW</span>
+  <span data-for="private">LOCAL</span>
+  <span data-for="model">1.1 MB</span>
+  <span data-for="land">AAGU</span>
+</div>
+
+<!-- the one actor -->
+<div class="device-layer" id="layer" aria-hidden="true">
+  <div class="shadow" id="shadow"></div>
+  <div class="rig" id="rig">
+    <div class="ring"></div>
+    <div class="phone">
+      <div class="back"><div class="bump"><i></i><i></i><i></i></div></div>
+      <div id="slices"></div>
+      <div class="btnk v"></div><div class="btnk p"></div>
+      <div class="body"><div class="bezel">
+        <div class="screen">
+          <div class="cam"></div>
+          <div class="status"><span>9:41</span><span class="ic"><s></s><b></b></span></div>
+
+          <!-- receive -->
+          <div class="view" data-view="receive">
+            <div class="appbar"><div class="av">VM</div><div><div class="t">VM-ALERTS</div><div class="s">Text message</div></div></div>
+            <div class="pad">
+              <span class="tag">Example</span>
+              <div class="bubble" id="msg">
+                <span class="w">Dear</span> <span class="w">customer,</span> <span class="w hitme">your</span> <span class="w hitme">KYC</span> <span class="w hitme">is</span> <span class="w hitme">pending.</span> <span class="w hitme">Account</span> <span class="w hitme">will</span> <span class="w hitme">be</span> <span class="w hitme">blocked</span> <span class="w hitme">today.</span> <span class="w">Update</span> <span class="w hitme">now:</span> <span class="w lnk hitme">bank-kyc-update.example</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- share -->
+          <div class="view" data-view="share">
+            <div class="appbar"><div class="av">VM</div><div><div class="t">VM-ALERTS</div><div class="s">Text message</div></div></div>
+            <div class="pad" style="opacity:.55"><span class="tag">Example</span><div class="bubble">Dear customer, your KYC is pending. Account will be blocked today…</div></div>
+            <div class="sheet">
+              <div class="grip"></div>
+              <div style="font-weight:600;margin-bottom:.9em">Share to</div>
+              <div class="apps">
+                <div><i></i>Copy</div>
+                <div class="me"><i><svg width="60%" viewBox="0 0 30 28" aria-hidden="true"><path d="M3.5 24C7.5 16 11 5.5 16 4.6C19.5 4 22.5 7.5 26.5 24" fill="none" stroke="#58B8FF" stroke-width="4.4" stroke-linecap="round"/><polygon points="15.5,13.5 21,24.5 10,24.5" fill="#fff"/></svg></i>Aagu AI</div>
+                <div><i></i>Notes</div>
+                <div><i></i>More</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- check -->
+          <div class="view" data-view="check">
+            <div class="appbar"><div class="av" style="background:var(--navy);color:#fff">A</div><div><div class="t">Aagu AI</div><div class="s">Checking on this phone</div></div></div>
+            <div class="pad">
+              <div class="scanbox"><div class="bubble" id="msg2" style="margin-top:0"></div><div class="scanline"></div></div>
+              <div class="checks" id="checks">
+                <div>Words and pressure</div>
+                <div>The link</div>
+                <div>Numbers and amounts</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- answer -->
+          <div class="view" data-view="answer">
+            <div class="appbar"><div class="av" style="background:var(--navy);color:#fff">A</div><div><div class="t">Aagu AI</div><div class="s">Result</div></div></div>
+            <div class="pad" style="display:flex;flex-direction:column;flex:1">
+              <div class="verdict">
+                <h4>High risk</h4>
+                <div class="meter"><i></i></div>
+                <div class="meter-l"><span>Low</span><span>Medium</span><span>High</span></div>
+              </div>
+              <ul class="reasons" id="reasons">
+                <li>Threatens to block your account today</li>
+                <li>Asks for KYC by SMS link</li>
+                <li>Link only looks like a bank's</li>
+              </ul>
+              <div class="next" style="margin-top:1em"><b>What to do</b><br>Don't tap the link or share an OTP. Call your bank on the number on your card.</div>
+            </div>
+          </div>
+
+          <!-- private -->
+          <div class="view" data-view="private">
+            <div class="lock pad">
+              <div class="ic"><svg width="55%" viewBox="0 0 24 24" fill="none" stroke="#0B63D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+              <h4>Checked on this phone</h4>
+              <p>Nothing uploaded.<br>No account. No sign-in.</p>
+            </div>
+          </div>
+
+          <!-- model -->
+          <div class="view" data-view="model">
+            <div class="appbar"><div class="av" style="background:var(--navy);color:#fff">A</div><div><div class="t">aagu1.o</div><div class="s">On this phone · no network</div></div></div>
+            <div class="pad" style="display:flex;flex-direction:column;gap:.6em">
+              <span class="tag">How it reads</span>
+              <div class="pipe" id="pipe">
+                <div>1 · Clean text <code>hxxp → http</code></div>
+                <div>2 · Tag the link <code>#url_lookalike</code></div>
+                <div>3 · Tag numbers <code>#amount #phone</code></div>
+                <div>4 · Letter chunks <code>"kyc" "yc "</code></div>
+                <div>5 · Weigh 40,000 clues</div>
+                <div>6 · Score → risk</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- land -->
+          <div class="view home" data-view="land">
+            <div class="pad" style="padding-top:calc(var(--pw)*.16)">
+              <div class="wm" style="font-size:1.1em">AAGU <b>AI</b></div>
+              <h4>Got a message that feels off?</h4>
+              <div class="card">Share it to Aagu from your messages, WhatsApp or browser.</div>
+              <div class="card">English · Hinglish · Telugu · Telugu in English letters</div>
+            </div>
+          </div>
+
+        </div>
+      </div></div>
+      <div class="sheen"></div>
+    </div>
+  </div>
+</div>
+
+<div id="vhprobe" aria-hidden="true" style="position:fixed;top:0;left:0;width:1px;height:100vh;visibility:hidden;pointer-events:none"></div>
+<main id="top">
+  <section class="stage" data-stage="hero" style="height:170vh">
+    <div class="panel"><div class="copy">
+      <p class="kicker reveal">Scam checker for India · Android</p>
+      <h1 class="reveal">Stop before<br>you <em>pay.</em></h1>
+      <p class="lead reveal">Got a message about your bank, a parcel or a bill? Share it to Aagu. It checks the words, the link and the numbers on your phone, and tells you how risky it is.</p>
+      <div class="row reveal"><a class="btn" href="#beta">Join the beta</a><a class="btn ghost" href="#how">See how it works</a></div>
+      <div class="chips reveal"><span>English</span><span>Hinglish</span><span>Telugu</span><span>Telugu in English letters</span></div>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="receive" style="height:300vh" id="how">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>01 · It arrives</div>
+      <h2 class="reveal">It looks real.<br>That's the <em>point.</em></h2>
+      <p class="lead reveal">Scam messages copy your bank, your courier, your electricity board. They push you to act before you think.</p>
+      <div class="chips reveal"><span>KYC and account block</span><span>UPI and OTP</span><span>Parcel and customs fees</span><span>Electricity cut-off</span><span>Part-time jobs and tasks</span><span>"Digital arrest"</span><span>Lottery and loans</span><span>Look-alike bank links</span></div>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="share" style="height:200vh">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>02 · Share it</div>
+      <h2 class="reveal">One <em>pause.</em><br>Share it to Aagu.</h2>
+      <p class="lead reveal">Long-press the SMS or WhatsApp message, tap Share, pick Aagu AI. No copying, no typing.</p>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="check" style="height:240vh">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>03 · It checks</div>
+      <h2 class="reveal">Read word by word,<br><em>on your phone.</em></h2>
+      <ul class="pts reveal">
+        <li>The words: threats, deadlines, pressure to pay.</li>
+        <li>The link: does it only pretend to be your bank or a government site?</li>
+        <li>The numbers: amounts, fees and phone numbers that don't add up.</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="answer" style="height:240vh">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>04 · You know</div>
+      <h2 class="reveal">A clear answer,<br>and <em>what to do.</em></h2>
+      <p class="lead reveal">Low, medium or high risk. The reasons, in plain words. And the next safe step, like calling your bank on the number on your card.</p>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="private" style="height:220vh" id="private">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>05 · Stays with you</div>
+      <h2 class="reveal">Your messages<br>never <em>leave.</em></h2>
+      <ul class="pts reveal">
+        <li>Checked on the phone. Nothing uploaded.</li>
+        <li>No account, no sign-in.</li>
+        <li>Want to help Aagu learn Telugu? Message donation is off by default. If you turn it on, names and numbers are removed on your phone first, and you see what's sent.</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="model" style="height:240vh" id="model">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>For the curious · Under the hood</div>
+      <h2 class="reveal">A small model that <em>fits in your pocket.</em></h2>
+      <p class="lead reveal">aagu1.o is a character n-gram model with logistic regression. Not a chatbot, no cloud call. It reads the message in chunks of 2 to 5 letters, so "kyc", "KYC" and "k.y.c" look alike, and Hinglish or Telugu in English letters works without a spelling dictionary.</p>
+      <div class="spec reveal">
+        <div><b>~1.1 MB</b><span>whole model, plain JSON weights</span></div>
+        <div><b>40,000</b><span>letter-chunk and tag features</span></div>
+        <div><b>0</b><span>ML libraries on the phone: one weighted sum</span></div>
+        <div><b>1%</b><span>false-alarm target used to set its threshold</span></div>
+      </div>
+      <ul class="pts reveal">
+        <li>Links become a tag for what they are: official bank domain, shortener, raw IP address, look-alike of a bank name.</li>
+        <li>Numbers become tags too (amount, phone, masked account), so a long code alone doesn't look like a scam.</li>
+        <li>Still in testing on real Indian and Telugu messages before launch. We'll publish those results, good and bad.</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stage" data-stage="land" style="height:160vh" id="beta">
+    <div class="panel"><div class="copy">
+      <div class="step reveal"><i></i>Early preview</div>
+      <h2 class="reveal">One intelligent <em>pause</em> can prevent a costly mistake.</h2>
+      <p class="lead reveal">Aagu AI is in early preview for Android in India. Join the beta to try it first and tell us what it misses.</p>
+      <div class="row reveal"><a class="btn" href="#beta">Join the beta</a></div>
+      <p class="fine reveal">[BETA SIGN-UP LINK]</p>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="big">AAGU <b>AI</b></div>
+  <div class="help">
+    <div><strong>Lost money to a scam?</strong><br>Call <a href="tel:1930">1930</a> or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</div>
+    <div>© 2026 Aagu AI · Stop before you pay.<br>[PRIVACY POLICY LINK] · [CONTACT]</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layer = document.getElementById('layer');
+  const rig = document.getElementById('rig');
+  const shadow = document.getElementById('shadow');
+  const stages = [...document.querySelectorAll('.stage')];
+  const names = stages.map(s => s.dataset.stage);
+  const views = {}; document.querySelectorAll('.view').forEach(v => views[v.dataset.view] = v);
+  const back = {}; document.querySelectorAll('.backtype span').forEach(s => back[s.dataset.for] = s);
+  const panels = stages.map(s => s.querySelector('.panel'));
+
+  // copy the example message into the scan view, word by word
+  const msg2 = document.getElementById('msg2');
+  msg2.innerHTML = document.getElementById('msg').innerHTML;
+  const words = [...msg2.querySelectorAll('.w')];
+  const checks = [...document.querySelectorAll('#checks div')];
+  const reasons = [...document.querySelectorAll('#reasons li')];
+  const pipe = [...document.querySelectorAll('#pipe div')];
+
+  // poses: x,y fraction of viewport from centre; s scale; rx,ry,rz degrees
+  const DESK = {
+    hero:    {x:.22, y:.02, s:1.00, rx:8,  ry:-24, rz:4},
+    receive: {x:.24, y:0,   s:1.04, rx:2,  ry:-10, rz:0},
+    share:   {x:.22, y:0,   s:1.04, rx:4,  ry:12,  rz:-2},
+    check:   {x:.24, y:-.01,s:1.12, rx:0,  ry:-4,  rz:0},
+    answer:  {x:.22, y:0,   s:1.10, rx:2,  ry:8,   rz:1},
+    private: {x:.24, y:.02, s:.86,  rx:10, ry:-16, rz:-3},
+    model:   {x:.24, y:0,   s:1.0,  rx:4,  ry:14,  rz:-2},
+    land:    {x:.22, y:.02, s:.98,  rx:6,  ry:-20, rz:3},
+  };
+  const MOB = {
+    hero:    {x:0, y:.31, s:.56, rx:10, ry:-18, rz:3},
+    receive: {x:0, y:.24, s:.64, rx:4,  ry:-6,  rz:0},
+    share:   {x:0, y:.24, s:.64, rx:4,  ry:8,   rz:-2},
+    check:   {x:0, y:.22, s:.68, rx:0,  ry:-3,  rz:0},
+    answer:  {x:0, y:.22, s:.68, rx:2,  ry:6,   rz:1},
+    private: {x:0, y:.25, s:.58, rx:10, ry:-12, rz:-2},
+    model:   {x:0, y:.25, s:.62, rx:4,  ry:10,  rz:-2},
+    land:    {x:0, y:.25, s:.62, rx:6,  ry:-16, rz:3},
+  };
+
+  let vh = innerHeight, vw = innerWidth, tops = [], pins = [], P = DESK;
+  function measure(){
+    vh = document.getElementById('vhprobe').offsetHeight || innerHeight; vw = innerWidth;
+    P = vw <= 860 ? MOB : DESK;
+    const pw = vw <= 860 ? Math.min(250, vw * .56) : Math.min(330, vh * .38, vw * .24);
+    layer.style.setProperty('--pw', pw + 'px');
+    tops = stages.map(s => s.offsetTop);
+    pins = stages.map(s => Math.max(1, s.offsetHeight - vh));
+  }
+  const TOUCH = matchMedia('(pointer: coarse)').matches; let lastW = innerWidth;
+  let rT; addEventListener('resize', () => { if (TOUCH && innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rT); rT = setTimeout(() => { measure(); kick(); }, 180); });
+  measure();
+
+  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // pointer (hero only)
+  let px = 0, py = 0;
+  addEventListener('pointermove', e => { px = e.clientX / vw * 2 - 1; py = e.clientY / vh * 2 - 1; kick(); }, {passive:true});
+
+  const cur = {...P.hero}; let vel = 0, lastY = scrollY, skew = 0, sy = scrollY;
+  // thickness: metal slices stacked behind the front glass
+  const sl = document.getElementById('slices');
+  for (let n = 1; n <= 14; n++) { const d = document.createElement('div'); d.className = 'slice'; d.style.transform = `translateZ(calc(var(--pw) * ${(-n * .0053).toFixed(4)}))`; sl.appendChild(d); }
+  let active = '';
+
+  function setActive(name){
+    if (name === active) return;
+    active = name;
+    const view = name === 'hero' ? 'receive' : name;
+    for (const k in views) views[k].classList.toggle('on', k === view);
+    for (const k in back) back[k].classList.toggle('on', k === name);
+    layer.classList.toggle('private', name === 'private');
+    panels.forEach((p, j) => { const on = names[j] === name; p.classList.toggle('active', on); if (on) p.classList.add('in'); });
+  }
+
+  // panel reveal
+
+
+  let raf = 0, last = performance.now();
+  function kick(){ if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  function frame(now){
+    raf = 0;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    // smoothed scroll position: the story follows a damped copy of scrollY
+    sy += (scrollY - sy) * (RM ? 1 : 1 - Math.exp(-9 * dt));
+    if (Math.abs(scrollY - sy) < .3) sy = scrollY;
+    const y = sy;
+
+    // director: which stage, local progress, blend to next stage pose near the end
+    let i = 0; while (i < stages.length - 1 && y >= tops[i + 1]) i++;
+    const name = names[i];
+    const local = clamp01((y - tops[i]) / pins[i]);
+    setActive(name);
+
+    const a = P[name], b = P[names[Math.min(i + 1, names.length - 1)]];
+    const blend = ease(clamp01((local - .55) / .45)) * (i < names.length - 1 ? 1 : 0);
+    const t = {};
+    for (const k in a) t[k] = lerp(a[k], b[k], blend);
+
+    // "how it works" close-up: phone comes face-on and near, holds, then goes back
+    const recvPanel = panels[names.indexOf('receive')];
+    let close = 0;
+    if (name === 'receive') {
+      const c = clamp01(local / .45);                       // first ~45% of the stage
+      close = c < .3 ? ease(c / .3) : c < .7 ? 1 : 1 - ease((c - .7) / .3);
+      const pwNow = parseFloat(layer.style.getPropertyValue('--pw')) || 300;
+      const fit = (vh - 84) * .97 / (pwNow * 2.1);           // as big as fits under the nav
+      const C = {x:0, y:42 / vh, s:Math.min(P === MOB ? 1.25 : 1.6, fit), rx:-3, ry:0, rz:0};
+      for (const kk in t) t[kk] = lerp(t[kk], C[kk], close);
+    }
+    recvPanel.style.opacity = close > 0 ? (1 - .9 * close).toFixed(3) : '';
+
+    // per-stage screen progress
+    if (name === 'check') {
+      const scan = clamp01(local / .85);
+      rig.style.setProperty('--scan', scan.toFixed(3));
+      words.forEach((w, j) => w.classList.toggle('hit', w.classList.contains('hitme') && scan > (j + .5) / words.length));
+      checks.forEach((c, j) => c.classList.toggle('done', scan > (j + 1) / (checks.length + .3)));
+    }
+    if (name === 'model') pipe.forEach((d, j) => d.classList.toggle('on', local > j * .13));
+    if (name === 'answer') {
+      rig.style.setProperty('--risk', (.12 + .76 * ease(clamp01(local / .45))).toFixed(3));
+      reasons.forEach((r, j) => r.classList.toggle('on', local > .25 + j * .14));
+    }
+
+    // velocity lean (smoothed)
+    const v = (y - lastY) / Math.max(dt, .001); lastY = y;
+    vel += (v - vel) * (1 - Math.exp(-10 * dt));
+    if (Math.abs(vel) < .5) vel = 0;
+    const lean = RM ? 0 : Math.max(-20, Math.min(20, vel * .012));
+    t.rx += lean * .5; t.ry += lean; t.rz -= lean * .2;
+
+    // hero parallax + idle bob
+    if (name === 'hero' && !RM) {
+      const f = 1 - local;
+      t.ry += px * 14 * f; t.rx -= py * 10 * f;
+      t.y += Math.sin(now / 1100) * .008 * f;
+    }
+
+    // damp toward target
+    const k = RM ? 1 : 1 - Math.exp(-5.5 * dt);
+    let moving = Math.abs(vel) > 0 || name === 'hero' || sy !== scrollY;
+    for (const key in t) {
+      const d = t[key] - cur[key];
+      cur[key] += d * k;
+      if (Math.abs(d) > .001) moving = true;
+    }
+
+    rig.style.transform =
+      `translate3d(${(cur.x * vw).toFixed(1)}px, ${(cur.y * vh).toFixed(1)}px, 0) ` +
+      `scale(${cur.s.toFixed(4)}) rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg) rotateZ(${cur.rz.toFixed(2)}deg)`;
+    rig.style.setProperty('--ry', (cur.ry / 30).toFixed(3)); rig.style.setProperty('--rx', (cur.rx / 20).toFixed(3));
+    const pw = parseFloat(layer.style.getPropertyValue('--pw'));
+    shadow.style.transform = `translate3d(${(cur.x * vw).toFixed(1)}px, ${(cur.y * vh + pw * 1.12 * cur.s).toFixed(1)}px, 0) scale(${(cur.s * (1 - Math.abs(cur.rx) / 90)).toFixed(3)})`;
+
+    // giant back type skew
+    const ts = RM ? 0 : Math.max(-6, Math.min(6, vel * -.004));
+    skew += (ts - skew) * (1 - Math.exp(-8 * dt));
+    if (back[name]) { back[name].style.setProperty('--skew', skew.toFixed(2) + 'deg'); back[name].style.setProperty('--wd', (120 + Math.min(30, Math.abs(skew) * 6)).toFixed(1)); }
+
+    if (moving) kick();
+  }
+
+  addEventListener('scroll', kick, {passive:true});
+  document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
+  kick();
+})();
+</script>
+</body>
+</html>

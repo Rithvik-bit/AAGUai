@@ -1,0 +1,318 @@
+{
+  "model": "aagu1.o",
+  "trained_on": "2026-12-11",
+  "rows": 45090,
+  "threshold": 0.672705,
+  "test_overall": {
+    "n": 9022,
+    "scam": 7034,
+    "legit": 1988,
+    "recall": 0.8857,
+    "false_alarm_rate": 0.0101,
+    "precision": 0.9968
+  },
+  "test_by_source": {
+    "bolewara": {
+      "n": 18,
+      "scam": 10,
+      "legit": 8,
+      "recall": 0.9,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "indiascam9": {
+      "n": 238,
+      "scam": 190,
+      "legit": 48,
+      "recall": 0.8684,
+      "false_alarm_rate": 0.0208,
+      "precision": 0.994
+    },
+    "lang14": {
+      "n": 1011,
+      "scam": 399,
+      "legit": 612,
+      "recall": 0.9724,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "reddit_mms": {
+      "n": 6000,
+      "scam": 6000,
+      "legit": 0,
+      "recall": 0.88,
+      "false_alarm_rate": null,
+      "precision": 1.0
+    },
+    "ridham115": {
+      "n": 317,
+      "scam": 160,
+      "legit": 157,
+      "recall": 0.8125,
+      "false_alarm_rate": 0.0382,
+      "precision": 0.9559
+    },
+    "scam_ham_india": {
+      "n": 419,
+      "scam": 156,
+      "legit": 263,
+      "recall": 0.9487,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "uci_sms_spam": {
+      "n": 1019,
+      "scam": 119,
+      "legit": 900,
+      "recall": 0.9244,
+      "false_alarm_rate": 0.0144,
+      "precision": 0.8943
+    }
+  },
+  "test_by_language": {
+    "bn": {
+      "n": 154,
+      "scam": 55,
+      "legit": 99,
+      "recall": 0.9091,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "bn-Latn": {
+      "n": 25,
+      "scam": 16,
+      "legit": 9,
+      "recall": 0.5,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "en": {
+      "n": 7689,
+      "scam": 6402,
+      "legit": 1287,
+      "recall": 0.8838,
+      "false_alarm_rate": 0.0124,
+      "precision": 0.9972
+    },
+    "gu": {
+      "n": 116,
+      "scam": 47,
+      "legit": 69,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "hi": {
+      "n": 210,
+      "scam": 119,
+      "legit": 91,
+      "recall": 0.8824,
+      "false_alarm_rate": 0.022,
+      "precision": 0.9813
+    },
+    "hi-Latn": {
+      "n": 356,
+      "scam": 179,
+      "legit": 177,
+      "recall": 0.8939,
+      "false_alarm_rate": 0.0113,
+      "precision": 0.9877
+    },
+    "ks": {
+      "n": 119,
+      "scam": 44,
+      "legit": 75,
+      "recall": 0.9545,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "mixed-Latn": {
+      "n": 53,
+      "scam": 40,
+      "legit": 13,
+      "recall": 0.9,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "mr": {
+      "n": 129,
+      "scam": 59,
+      "legit": 70,
+      "recall": 0.9831,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "mr-Latn": {
+      "n": 20,
+      "scam": 12,
+      "legit": 8,
+      "recall": 0.8333,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "pa": {
+      "n": 105,
+      "scam": 39,
+      "legit": 66,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "ta-Latn": {
+      "n": 20,
+      "scam": 8,
+      "legit": 12,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "te-Latn": {
+      "n": 26,
+      "scam": 14,
+      "legit": 12,
+      "recall": 0.6429,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    }
+  },
+  "test_by_origin": {
+    "mixed": {
+      "n": 437,
+      "scam": 166,
+      "legit": 271,
+      "recall": 0.9458,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "real": {
+      "n": 7019,
+      "scam": 6119,
+      "legit": 900,
+      "recall": 0.8809,
+      "false_alarm_rate": 0.0144,
+      "precision": 0.9976
+    },
+    "synthetic": {
+      "n": 1566,
+      "scam": 749,
+      "legit": 817,
+      "recall": 0.9119,
+      "false_alarm_rate": 0.0086,
+      "precision": 0.9899
+    }
+  },
+  "leave_one_source_out": {
+    "bolewara": {
+      "n": 87,
+      "scam": 47,
+      "legit": 40,
+      "recall": 0.9362,
+      "false_alarm_rate": 0.05,
+      "precision": 0.9565
+    },
+    "indiascam9": {
+      "n": 1187,
+      "scam": 947,
+      "legit": 240,
+      "recall": 0.8205,
+      "false_alarm_rate": 0.4375,
+      "precision": 0.881
+    },
+    "lang14": {
+      "n": 5051,
+      "scam": 1994,
+      "legit": 3057,
+      "recall": 0.5597,
+      "false_alarm_rate": 0.2316,
+      "precision": 0.6118
+    },
+    "reddit_mms": {
+      "n": 30000,
+      "scam": 30000,
+      "legit": 0,
+      "recall": 0.2256,
+      "false_alarm_rate": null,
+      "precision": 1.0
+    },
+    "ridham115": {
+      "n": 1580,
+      "scam": 797,
+      "legit": 783,
+      "recall": 0.8908,
+      "false_alarm_rate": 0.2835,
+      "precision": 0.7618
+    },
+    "scam_ham_india": {
+      "n": 2091,
+      "scam": 778,
+      "legit": 1313,
+      "recall": 0.437,
+      "false_alarm_rate": 0.0914,
+      "precision": 0.7391
+    },
+    "uci_sms_spam": {
+      "n": 5094,
+      "scam": 594,
+      "legit": 4500,
+      "recall": 0.702,
+      "false_alarm_rate": 0.1538,
+      "precision": 0.376
+    }
+  },
+  "model_bytes": 1158930,
+  "features_kept": 40000,
+  "top_scam_ngrams": [
+    "#url_other",
+    "#url_short",
+    "0 ",
+    " 0",
+    "#url_lookalike",
+    " 0 ",
+    "#phone",
+    "#longnum",
+    "ee ",
+    " cl",
+    "! ",
+    "click",
+    "clic",
+    " lin",
+    "0p",
+    " clic",
+    "link",
+    "lick",
+    ": ",
+    " link",
+    "cl",
+    ") ",
+    "0/",
+    " cli",
+    " & "
+  ],
+  "top_legit_ngrams": [
+    " i ",
+    "i ",
+    " i",
+    "bank:",
+    "ank:",
+    "ank: ",
+    "0. ",
+    " u ",
+    ". ",
+    "kal",
+    "kal ",
+    "branc",
+    "ranch",
+    "anch ",
+    " ki ",
+    ":)",
+    " kal ",
+    "anch",
+    "nch ",
+    " ? ",
+    " end",
+    "0.",
+    " kal",
+    "ya ",
+    "तक "
+  ]
+}

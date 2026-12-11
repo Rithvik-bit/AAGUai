@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The manifest uses Theme.Aagu.App; API 27+ adds dark navigation-bar icons. -->
+    <style name="Theme.Aagu.App" parent="Theme.Aagu" />
+</resources>
