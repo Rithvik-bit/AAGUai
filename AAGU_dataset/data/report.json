@@ -1,0 +1,57 @@
+{
+  "mode": "seed",
+  "input_rows": 87,
+  "dedup_or_conflict_dropped": 0,
+  "splits": {
+    "train": {
+      "rows": 46,
+      "labels": {
+        "legit": 29,
+        "scam": 17
+      },
+      "sources": {
+        "dataset:mishra_soni": 46
+      }
+    },
+    "validation": {
+      "rows": 10,
+      "labels": {
+        "legit": 6,
+        "scam": 4
+      },
+      "sources": {
+        "dataset:mishra_soni": 10
+      }
+    },
+    "test": {
+      "rows": 10,
+      "labels": {
+        "legit": 6,
+        "scam": 4
+      },
+      "sources": {
+        "dataset:mishra_soni": 10
+      }
+    },
+    "external_test": {
+      "rows": 21,
+      "labels": {
+        "scam": 16,
+        "legit": 5
+      },
+      "sources": {
+        "dataset:imc25": 16,
+        "dataset:india_sms": 5
+      }
+    },
+    "review_queue": {
+      "rows": 0,
+      "labels": {},
+      "sources": {}
+    }
+  },
+  "cross_split_normalized_exact_overlap": 0,
+  "cross_split_approximate_group_overlap": 0,
+  "grouping": "char 3-5 TF-IDF cosine >= .75 plus selected seed pairs; estimated, not verified campaign IDs",
+  "limitations": "Source labels, inferred categories/languages, unknown campaign identities, review needed. Full mode PII regex is not sufficient for public release."
+}

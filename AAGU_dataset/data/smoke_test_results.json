@@ -1,0 +1,134 @@
+{
+  "validation": {
+    "n": 10,
+    "confusion_matrix_labels": [
+      "legit",
+      "scam"
+    ],
+    "confusion_matrix": [
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "classification_report": {
+      "legit": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "scam": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      }
+    }
+  },
+  "test": {
+    "n": 10,
+    "confusion_matrix_labels": [
+      "legit",
+      "scam"
+    ],
+    "confusion_matrix": [
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "classification_report": {
+      "legit": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "scam": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      }
+    }
+  },
+  "external_test": {
+    "n": 21,
+    "confusion_matrix_labels": [
+      "legit",
+      "scam"
+    ],
+    "confusion_matrix": [
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        10
+      ]
+    ],
+    "classification_report": {
+      "legit": {
+        "precision": 0.45454545454545453,
+        "recall": 1.0,
+        "f1-score": 0.625,
+        "support": 5.0
+      },
+      "scam": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1-score": 0.7692307692307693,
+        "support": 16.0
+      },
+      "accuracy": 0.7142857142857143,
+      "macro avg": {
+        "precision": 0.7272727272727273,
+        "recall": 0.8125,
+        "f1-score": 0.6971153846153846,
+        "support": 21.0
+      },
+      "weighted avg": {
+        "precision": 0.8701298701298702,
+        "recall": 0.7142857142857143,
+        "f1-score": 0.7348901098901099,
+        "support": 21.0
+      }
+    }
+  }
+}

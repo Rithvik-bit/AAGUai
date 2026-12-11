@@ -1,0 +1,16 @@
+176	banking	(USAA Alert) Confirm and verify your transactions: <URL> If all looks good you don't have to do anything USAA.
+276	banking	WELLSFARGO: Your <NAMED_ENTITY> pay of $<NUM> to <EMAIL_ADDRESS> is on Hold , Visit <URL> to Confirm or Cancel
+375	banking	Citi : We blocked your account due to unusual activity , please visit ( <URL> ) to verify your account.
+575	banking	BoFA-ALERT : Your Online Deposit Checking Account has been locked due to suspicious activities. For protection, please <URL> information.
+10	others	Your Amazon Account has been locked. We recently received multiple failed login attempts to your account. Recovery your account immediately click link bellow: <URL>
+441	others	Your card has been charged $268.00 for the shipping of your MAOSHINE 24" Caged Ceiling Fan with Lights. Call assistance at <PHONE> on 05/May/<NUM>
+190	delivery	<LOCATION> Shipping: Your package has the wrong address and has been temporarily suspended. Please take steps to reactivate it after replying to [ok].
+243	delivery	USPS - We regret to inform you that we are unable to deliver your package due to a missing address. Update address: <URL>
+457	delivery	U.S.P.S - The package has arrived at the warehouse and cannot be delivered due to incomplete address information. Confirm your address at the link.
+540	delivery	$404 has been deducted from your account for your order ID: '<US_DRIVER_LICENSE>' Which is currently in transit. Contact us if you have any inquiries.
+15	hey mum/dad	Hi Mum | smashed my phone and I'm using a friends phone to message you and phone is about to die Could you message me on WhatsApp, my new number is <PHONE_NUMBER>
+32	government	We've issued you a $258.44 tax refund for overpayments made in <DATE_TIME>. Check the details. <URL>
+123	government	[ I.R.S ] You will receive a tax refund of $573.00, but cannot process it due to incomplete personal information. Please confirm your information in the link.
+239	government	IRS FRAUD: As an increased security and fraud protection your IRS account has been put on hold as we noticed a few unusual transactions. Verify now at <URL> with idme to prevent permanent account closure
+593	government	EDD!!! Your Account is currently locked due to unrecognized attempt, Click: <URL> to restore access to your account.
+127	telecom	VODAFONE: Your Mobile SIM Contract(s) will be disabled, due to failure to accept our new Terms of Service. Log on: <URL> to accept

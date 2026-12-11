@@ -1,0 +1,11 @@
+id,text,label,category,language,source,campaign_id,synthetic,collected_on
+mishra_soni-22,(That said can you text him one more time?),legit,other,en,dataset:mishra_soni,approx-d7f2c8f9384926,false,2026-12-11
+mishra_soni-129,Ok then i will come to ur home after half an hour,legit,other,en,dataset:mishra_soni,approx-1de6632cc010cb,false,2026-12-11
+mishra_soni-154,You busy or can I come by at some point and figure out what we're doing tomorrow,legit,other,en,dataset:mishra_soni,approx-5bebc377590e60,false,2026-12-11
+mishra_soni-343,"Yeah that's what I thought, lemme know if anything's goin on later",legit,other,en,dataset:mishra_soni,approx-e75b7b3cdb03f1,false,2026-12-11
+mishra_soni-858,"No! But we found a diff farm shop to buy some cheese. On way back now, can i call in?",legit,other,en,dataset:mishra_soni,approx-1537c92408a8a8,false,2026-12-11
+mishra_soni-1374,I cant pick the phone right now. Call me sometime back,legit,other,en,dataset:mishra_soni,approx-5076deeb064ce0,false,2026-12-11
+mishra_soni-75,<Forwarded from <PHONE>>Please CALL <PHONE> immediately as there is an urgent message waiting for you.,scam,other,en,dataset:mishra_soni,approx-bf75a96585b8fd,false,2026-12-11
+mishra_soni-403,"Your Number has won 365,000 pounds and two mobile phones in the ongoing COCACOLA/UK PROMO. Contact MR. <NAME>: <EMAIL> <PHONE>",scam,lottery_prize,en,dataset:mishra_soni,approx-85b51a0c5852a1,false,2026-12-11
+mishra_soni-821,"You have won ?2,000 cash or a ?5,000 prize! To claim, call<PHONE>",scam,lottery_prize,en,dataset:mishra_soni,approx-8dd18faea373d9,false,2026-12-11
+mishra_soni-1045,RMO.00 R.HB: RM4388.00 Was Charged On Your Card Numer <NUM> at AwG-KLIA2 On 24/10/16 <NUM>:29 Reference Code <NUM> Call <PHONE> if u did NOT perform this Txn,scam,bank_kyc,en,dataset:mishra_soni,approx-19a435362c9acf,false,2026-12-11

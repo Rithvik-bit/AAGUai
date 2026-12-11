@@ -1,0 +1,22 @@
+id,text,label,category,language,source,campaign_id,synthetic,collected_on
+imc25-176,(USAA Alert) Confirm and verify your transactions: <URL> If all looks good you don't have to do anything USAA.,scam,bank_kyc,en,dataset:imc25,approx-29680ae4faf25c,false,2026-12-11
+imc25-276,"WELLSFARGO: Your <NAMED_ENTITY> pay of $<NUM> to <EMAIL_ADDRESS> is on Hold , Visit <URL> to Confirm or Cancel",scam,bank_kyc,en,dataset:imc25,approx-43da6ec656bf29,false,2026-12-11
+imc25-375,"Citi : We blocked your account due to unusual activity , please visit ( <URL> ) to verify your account.",scam,bank_kyc,en,dataset:imc25,approx-fd648d09f3b694,false,2026-12-11
+imc25-575,"BoFA-ALERT : Your Online Deposit Checking Account has been locked due to suspicious activities. For protection, please <URL> information.",scam,bank_kyc,en,dataset:imc25,approx-377da0973764df,false,2026-12-11
+imc25-10,Your Amazon Account has been locked. We recently received multiple failed login attempts to your account. Recovery your account immediately click link bellow: <URL>,scam,bank_kyc,en,dataset:imc25,approx-6a29ef2d2f37c9,false,2026-12-11
+imc25-441,"Your card has been charged $268.00 for the shipping of your MAOSHINE 24"" Caged Ceiling Fan with Lights. Call assistance at <PHONE> on 05/May/<NUM>",scam,bank_kyc,en,dataset:imc25,approx-e1bc7504eaf28f,false,2026-12-11
+imc25-190,<LOCATION> Shipping: Your package has the wrong address and has been temporarily suspended. Please take steps to reactivate it after replying to [ok].,scam,delivery,en,dataset:imc25,approx-5a43139b791c59,false,2026-12-11
+imc25-243,USPS - We regret to inform you that we are unable to deliver your package due to a missing address. Update address: <URL>,scam,delivery,en,dataset:imc25,approx-046cebbb67637b,false,2026-12-11
+imc25-457,U.S.P.S - The package has arrived at the warehouse and cannot be delivered due to incomplete address information. Confirm your address at the link.,scam,delivery,en,dataset:imc25,approx-9d101dda547ade,false,2026-12-11
+imc25-540,$404 has been deducted from your account for your order ID: '<US_DRIVER_LICENSE>' Which is currently in transit. Contact us if you have any inquiries.,scam,delivery,en,dataset:imc25,approx-a5ad8bb7949b85,false,2026-12-11
+imc25-15,"Hi Mum | smashed my phone and I'm using a friends phone to message you and phone is about to die Could you message me on WhatsApp, my new number is <PHONE_NUMBER>",scam,personal,en,dataset:imc25,approx-f827c700c8dbdf,false,2026-12-11
+imc25-32,We've issued you a $258.44 tax refund for overpayments made in <DATE_TIME>. Check the details. <URL>,scam,other,en,dataset:imc25,approx-5a7bcae4229a2f,false,2026-12-11
+imc25-123,"[ I.R.S ] You will receive a tax refund of $573.00, but cannot process it due to incomplete personal information. Please confirm your information in the link.",scam,other,en,dataset:imc25,approx-5b3cdea60a8aa2,false,2026-12-11
+imc25-239,IRS FRAUD: As an increased security and fraud protection your IRS account has been put on hold as we noticed a few unusual transactions. Verify now at <URL> with idme to prevent permanent account closure,scam,other,en,dataset:imc25,approx-647d5d51acef88,false,2026-12-11
+imc25-593,"EDD!!! Your Account is currently locked due to unrecognized attempt, Click: <URL> to restore access to your account.",scam,other,en,dataset:imc25,approx-e68b6dc986b752,false,2026-12-11
+imc25-127,"VODAFONE: Your Mobile SIM Contract(s) will be disabled, due to failure to accept our new Terms of Service. Log on: <URL> to accept",scam,other,en,dataset:imc25,approx-c3bdf51950107c,false,2026-12-11
+india_sms-328,Earlier it said account it blocked for pulse,legit,bank_kyc,en,dataset:india_sms,approx-8b6bef9b72f470,false,2026-12-11
+india_sms-466,"Already got the stock, opening an order to try to buy it",legit,other,en,dataset:india_sms,approx-5f229d38553ba5,false,2026-12-11
+india_sms-984,"Recently, the bank stocks have been quite weak and haven't shown any signs of improvement",legit,bank_kyc,en,dataset:india_sms,approx-2bad49f2671796,false,2026-12-11
+india_sms-1128,"No wonder the bank stocks we bought were performing well initially, but have completely fallen apart in recent days",legit,bank_kyc,en,dataset:india_sms,approx-e2185d15e27423,false,2026-12-11
+india_sms-1263,I have tried to reset using the tool but my account is locked,legit,bank_kyc,en,dataset:india_sms,approx-22f128455f86cd,false,2026-12-11

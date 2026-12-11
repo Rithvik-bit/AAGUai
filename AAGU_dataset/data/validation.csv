@@ -1,0 +1,11 @@
+id,text,label,category,language,source,campaign_id,synthetic,collected_on
+mishra_soni-104,Ok not a problem will get them a taxi. C ing tomorrow and tuesday. On tuesday think we r all going to the cinema.,legit,other,en,dataset:mishra_soni,approx-66a60c4cc7f487,false,2026-12-11
+mishra_soni-476,"Sir, i am waiting for your call, once free please call me.",legit,other,en,dataset:mishra_soni,approx-b88fcad0972cc4,false,2026-12-11
+mishra_soni-545,"Hmmm.. Thk sure got time to hop ard... Ya, can go 4 free abt... Muz call u to discuss liao...",legit,other,en,dataset:mishra_soni,approx-7adeba84a48adf,false,2026-12-11
+mishra_soni-883,"Thanks da thangam, i feel very very happy dear. I also miss you da.",legit,other,en,dataset:mishra_soni,approx-f7e700e07cdf23,false,2026-12-11
+mishra_soni-1035,Thankyou so much for the call. I appreciate your care.,legit,other,en,dataset:mishra_soni,approx-bb389a56c0c76c,false,2026-12-11
+mishra_soni-1094,What Today-..sunday is holiday..so no work..,legit,other,en,dataset:mishra_soni,approx-c95cdaea7b339f,false,2026-12-11
+mishra_soni-118,"This is the 2nd time we have tried 2 contact u. U have won the 750 Pound prize. 2 claim is easy, call <PHONE> NOW! Only 10p per min. BT-national-rate",scam,lottery_prize,en,dataset:mishra_soni,approx-ae9a56cf6bd2f2,false,2026-12-11
+mishra_soni-535,Customer service annoncement. You have a New Years delivery waiting for you. Please call <PHONE> now to arrange delivery,scam,delivery,en,dataset:mishra_soni,approx-a493f878099dd6,false,2026-12-11
+mishra_soni-572,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call <PHONE> to re-schedule. Ref:<NUM>",scam,delivery,en,dataset:mishra_soni,approx-a493f878099dd6,false,2026-12-11
+mishra_soni-890,PRIVATE! Your <NUM> Account Statement for <PHONE> shows 800 un-redeemed S. I. M. points. Call <PHONE> Identifier Code: <NUM> Expires 24/10/04,scam,bank_kyc,en,dataset:mishra_soni,approx-07244d713c93de,false,2026-12-11

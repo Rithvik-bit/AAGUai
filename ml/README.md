@@ -11,6 +11,12 @@ Nothing here yet on purpose: models need data first (`data/`, target 500 clean m
 
 Targets to test: false alarms < 1%, recall > 85% on unseen campaigns, models ≤ 3 MB, p95 ≤ 50 ms.
 
+## AAGU dataset pack (independent real-data evaluation)
+
+Campaign-grouped, non-synthetic splits from Mishra & Soni, IMC25 and an Indian SMS set, with a
+train-only TF-IDF + logistic-regression baseline and an aagu1.o check on unseen rows. Commands,
+metrics and limits: [`AAGU_dataset/INTEGRATION.md`](../AAGU_dataset/INTEGRATION.md).
+
 ## aagu1.o (first baseline, 2026-12-11)
 Public data only (see `data/SOURCES.md`); real Indian test data does not exist yet.
 
