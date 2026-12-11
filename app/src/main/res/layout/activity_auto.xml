@@ -157,6 +157,93 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
+        <!-- Diagnostics: proves whether notifications reach Aagu; no message text -->
+        <LinearLayout
+            style="@style/Aagu.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/auto_status_title"
+                android:textColor="@color/navy"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/status_lines"
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingMultiplier="1.35"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/test_alert"
+                style="@style/Aagu.Button.Ghost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/auto_test_button" />
+        </LinearLayout>
+
+        <!-- Xiaomi / Redmi / Poco only -->
+        <LinearLayout
+            android:id="@+id/xiaomi"
+            style="@style/Aagu.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/auto_xiaomi_title"
+                android:textColor="@color/navy"
+                android:textSize="16sp" />
+
+            <TextView
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingMultiplier="1.35"
+                android:text="@string/auto_xiaomi_body"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/xiaomi_autostart"
+                style="@style/Aagu.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/auto_xiaomi_autostart" />
+
+            <Button
+                android:id="@+id/xiaomi_battery"
+                style="@style/Aagu.Button.Ghost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/auto_xiaomi_battery" />
+
+            <Button
+                android:id="@+id/xiaomi_alerts"
+                style="@style/Aagu.Button.Ghost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/auto_xiaomi_alerts" />
+        </LinearLayout>
+
         <Switch
             android:id="@+id/master"
             android:layout_width="match_parent"
@@ -187,5 +274,70 @@
             android:orientation="vertical" />
 
         <include layout="@layout/privacy_row" />
+        <!-- Caller check (Android 10+): Android's caller-screening role -->
+        <LinearLayout
+            android:id="@+id/call_card"
+            style="@style/Aagu.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Aagu.Kicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/call_kicker" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:accessibilityHeading="true"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/call_title"
+                android:textColor="@color/navy"
+                android:textSize="18sp" />
+
+            <TextView
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_body" />
+
+            <TextView
+                android:id="@+id/call_status"
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/call_button"
+                style="@style/Aagu.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/call_button_on" />
+
+            <Switch
+                android:id="@+id/call_silence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                android:text="@string/call_silence"
+                android:textColor="@color/navy"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/call_last"
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

@@ -132,6 +132,9 @@ class CheckActivity : Activity() {
     override fun onResume() {
         super.onResume()
         val on = AutoCheckSettings.isActive(this)
+        if (on) runCatching {
+            android.service.notification.NotificationListenerService.requestRebind(AutoCheckSettings.listenerComponent(this))
+        }
         findViewById<TextView>(R.id.auto_status).setText(
             when {
                 on && AutoCheckSettings.isBlind(this) -> R.string.home_auto_blind

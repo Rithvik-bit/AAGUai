@@ -27,7 +27,11 @@ class AaguNotificationListener : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val pkg = sbn.packageName
-        if (pkg == packageName || !AutoCheckSettings.isAppOn(this, pkg) || AutoCheckSettings.isPaused(this)) return
+        if (pkg == packageName) return
+        val seenAt = System.currentTimeMillis()
+        AutoCheckSettings.recordAny(this, seenAt)
+        if (!AutoCheckSettings.isAppOn(this, pkg) || AutoCheckSettings.isPaused(this)) return
+        AutoCheckSettings.recordMessage(this, seenAt, pkg)
         val n = sbn.notification
         if (n.flags and (Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT) != 0) return
         val extras = n.extras ?: return
@@ -57,6 +61,7 @@ class AaguNotificationListener : NotificationListenerService() {
             onResult = { r ->
                 val band = r.verdict.band(r.assessment.level)
                 debug("checked pkg=$pkg band=$band")
+                AutoCheckSettings.recordChecked(ctx, System.currentTimeMillis(), band.name)
                 if (policy.shouldAlert(band, conversation, System.currentTimeMillis()) && AutoCheckSettings.canAlert(ctx)) {
                     Alerts.postHigh(ctx, text, title, AutoCheckSettings.appLabel(ctx, pkg))
                 }

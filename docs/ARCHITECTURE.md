@@ -68,6 +68,25 @@ off the main thread (`Checker.preload`).
   flow worked (scam SMS → HIGH alert → result screen). Behaviour on real phones (Pixel, Samsung,
   Xiaomi, Realme) is unverified.
 
+### 2b. Caller check (call screening role, Android 10+)
+
+- The user grants Android's caller-screening role (`RoleManager.ROLE_CALL_SCREENING`); no runtime permission.
+  Android then calls `AaguCallScreeningService` only for numbers **not in contacts**. Aagu sees the number,
+  never the audio (ordinary apps cannot record calls since Android 10).
+- `core/call/CallerCheck` judges the number alone:
+  foreign (+ code other than +91) or hidden → HIGH; unknown Indian mobile → MEDIUM;
+  1600 series (TRAI's bank/finance service series), 140 series (telemarketing), 1800/1860, short codes → LOW.
+- HIGH → heads-up warning on channel `alerts_calls` (number never shown on the lock screen). Optional switch
+  silences the ringer for HIGH calls. Aagu never rejects or blocks a call; the call stays in the call log.
+- Every screened call becomes a `CALL` event in the shared `RiskEngine` timeline, so
+  "risky call → risky app install" can become a HIGH chain once install detection exists.
+- Stored: last screened time and band only. Debug log: kind and band only, never the number.
+- Verified on the Android 15 emulator: +92 call → HIGH alert, silenced when the switch is on;
+  1600 number → LOW; unknown Indian mobile → MEDIUM, no alert.
+- Limits: while the phone rings, the call's own heads-up covers Aagu's warning; the user sees it in the
+  shade or after the call. Showing it over the call screen needs "display over other apps" (later).
+  Spoofed numbers look local. Xiaomi and other OEM phones are untested.
+
 ## 3. Model contract (Python ⇄ Kotlin)
 
 - **One spec, two implementations.** `ml/features.py` is the reference; `TextFeatures.kt` mirrors it.

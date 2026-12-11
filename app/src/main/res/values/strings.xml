@@ -92,4 +92,41 @@
     <string name="home_auto_blind">On, but Android is hiding message text from Aagu on this phone, so auto-check cannot see your messages. Share suspicious messages to Aagu instead.</string>
     <string name="auto_blind_title">Android is hiding message text from Aagu</string>
     <string name="auto_blind_body">This phone\'s notification protection shows Aagu only \"Sensitive notification content hidden\", so auto-check cannot see your messages. Sharing a message to Aagu still works. Some phones let you change this under Settings › Notifications.</string>
+    <string name="auto_status_title">What Aagu has received</string>
+    <string name="auto_status_any_none">No notifications have reached Aagu yet. Android may have stopped Aagu in the background.</string>
+    <string name="auto_status_any">Last notification from any app: %1$s</string>
+    <string name="auto_status_msg_none">No notifications from your messaging apps yet.</string>
+    <string name="auto_status_msg">Last message notification: %1$s (%2$s)</string>
+    <string name="auto_status_checked_none">No message text checked yet. If messages arrive but nothing is checked, your messaging app may be hiding message text in its notifications.</string>
+    <string name="auto_status_checked">Last message checked: %1$s, %2$s</string>
+    <string name="auto_test_button">Send a test alert</string>
+    <string name="alert_test_title">Aagu test alert</string>
+    <string name="alert_test_body">If this popped up at the top of your screen, Aagu\'s scam alerts will too.</string>
+    <string name="auto_xiaomi_title">Xiaomi, Redmi and Poco phones need 3 more settings</string>
+    <string name="auto_xiaomi_body">1. Autostart: turn on for Aagu AI, so it keeps running in the background.\n2. Battery saver: set Aagu AI to \"No restrictions\".\n3. Notifications: for Aagu\'s scam alerts, turn on \"Floating notifications\" and \"Lock screen notifications\".\nAlso in your Messages app settings, make sure notifications show message content.</string>
+    <string name="auto_xiaomi_autostart">Open Autostart</string>
+    <string name="auto_xiaomi_battery">Open App info (battery saver)</string>
+    <string name="auto_xiaomi_alerts">Open alert settings</string>
+    <string name="just_now">just now</string>
+
+    <!-- Caller check -->
+    <string name="call_kicker">Calls</string>
+    <string name="call_title">Check incoming callers</string>
+    <string name="call_body">Aagu looks at the number of callers who are not in your contacts and warns you about calls from other countries and hidden numbers. It never hears your calls and never blocks them. Real bank service calls in India come from 1600 numbers.</string>
+    <string name="call_button_on">Turn on caller check</string>
+    <string name="call_button_manage">Caller check is on</string>
+    <string name="call_status_on">On. Aagu checks callers who are not in your contacts.</string>
+    <string name="call_status_off">Off. Android will ask you to choose Aagu as your caller ID and spam app.</string>
+    <string name="call_status_unsupported">Needs Android 10 or newer.</string>
+    <string name="call_silence">Silence calls from other countries and hidden numbers</string>
+    <string name="call_last">Last unknown call checked: %1$s (%2$s)</string>
+    <string name="call_last_none">No unknown calls checked yet.</string>
+    <string name="channel_calls">Risky callers</string>
+    <string name="channel_calls_desc">Warnings about calls from other countries or hidden numbers</string>
+    <string name="call_alert_foreign">Careful: foreign call (+%1$s)</string>
+    <string name="call_alert_hidden">Careful: the caller\'s number is hidden</string>
+    <string name="call_alert_unknown">Careful: unknown caller</string>
+    <string name="call_alert_public">Aagu: be careful with this call</string>
+    <string name="call_alert_body">Banks, police and government offices in India don\'t call from foreign or hidden numbers. Don\'t share OTPs or PINs, and don\'t install apps the caller asks for. If you lost money, call 1930.</string>
+    <string name="call_alert_silenced">Aagu silenced the ringer. The call is still in your call log.</string>
 </resources>

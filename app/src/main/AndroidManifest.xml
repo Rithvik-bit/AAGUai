@@ -1,7 +1,8 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- No INTERNET permission: nothing leaves the phone.
      POST_NOTIFICATIONS: scam alerts. Notification access for auto-check is granted by the user in
-     system settings (the listener service below), never requested silently. -->
+     system settings (the listener service below), never requested silently.
+     Caller check needs no permission: the user grants Android's caller-screening role. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -63,6 +64,15 @@
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- Caller check: Android sends only calls from numbers not in contacts. Number only, no audio. -->
+        <service
+            android:name=".AaguCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
             </intent-filter>
         </service>
     </application>

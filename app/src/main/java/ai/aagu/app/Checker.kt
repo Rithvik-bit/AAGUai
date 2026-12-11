@@ -31,6 +31,17 @@ object Checker {
         worker.execute { analyzer }
     }
 
+    /** Adds a non-text event (a screened call) to the shared timeline. */
+    fun recordEvent(event: ai.aagu.core.ScamEvent) {
+        worker.execute {
+            try {
+                val now = maxOf(event.timestamp, lastTimestamp).also { lastTimestamp = it }
+                engine.onEvent(event.copy(timestamp = now))
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
     /** [source] is "shared" for share/select/paste and "notification" for auto-check. */
     fun check(text: String, onResult: (Result) -> Unit, onError: (Throwable) -> Unit, source: String = "shared") {
         worker.execute {

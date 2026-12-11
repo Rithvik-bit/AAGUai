@@ -82,6 +82,39 @@ object AutoCheckSettings {
      * True when the most recent message notification Aagu saw had its text hidden by Android
      * (sensitive-notification protection), so auto-check cannot actually see messages.
      */
+    // Diagnostics shown on the setup screen. Timestamps, package and risk band only, never text.
+    private const val KEY_LAST_ANY = "last_any"
+    private const val KEY_LAST_MSG = "last_msg"
+    private const val KEY_LAST_MSG_PKG = "last_msg_pkg"
+    private const val KEY_LAST_CHECKED = "last_checked"
+    private const val KEY_LAST_BAND = "last_band"
+
+    /** Any notification reached the listener (proves Android is delivering to Aagu). */
+    fun recordAny(c: Context, now: Long) {
+        // Throttled: most phones post many notifications; one write a minute is enough.
+        if (now - prefs(c).getLong(KEY_LAST_ANY, 0L) > 60_000L) prefs(c).edit().putLong(KEY_LAST_ANY, now).apply()
+    }
+
+    /** A notification from a messaging app the user turned on arrived. */
+    fun recordMessage(c: Context, now: Long, pkg: String) =
+        prefs(c).edit().putLong(KEY_LAST_MSG, now).putString(KEY_LAST_MSG_PKG, pkg).apply()
+
+    /** A message text was scored; [band] is LOW, MEDIUM or HIGH. */
+    fun recordChecked(c: Context, now: Long, band: String) =
+        prefs(c).edit().putLong(KEY_LAST_CHECKED, now).putString(KEY_LAST_BAND, band).apply()
+
+    data class Diagnostics(val lastAny: Long, val lastMessage: Long, val lastMessagePkg: String?, val lastChecked: Long, val lastBand: String?)
+
+    fun diagnostics(c: Context) = prefs(c).let {
+        Diagnostics(
+            it.getLong(KEY_LAST_ANY, 0L), it.getLong(KEY_LAST_MSG, 0L), it.getString(KEY_LAST_MSG_PKG, null),
+            it.getLong(KEY_LAST_CHECKED, 0L), it.getString(KEY_LAST_BAND, null),
+        )
+    }
+
+    /** Xiaomi, Redmi and Poco phones (MIUI / HyperOS) stop background services unless Autostart is on. */
+    fun isXiaomi(): Boolean = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco")
+
     fun isBlind(c: Context): Boolean {
         val hidden = prefs(c).getLong(KEY_LAST_HIDDEN, 0L)
         return hidden > 0L && hidden > prefs(c).getLong(KEY_LAST_VISIBLE, 0L)
