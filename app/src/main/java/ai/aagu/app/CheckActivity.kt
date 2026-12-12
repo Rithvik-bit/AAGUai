@@ -326,6 +326,7 @@ class CheckActivity : Activity() {
             Reason.MOBILE_NUMBER -> R.string.reason_mobile_number
             Reason.LINK_OFFICIAL -> R.string.reason_link_official
             Reason.SENDER_REGISTERED -> R.string.reason_sender_registered
+            Reason.WORDING_BORDERLINE -> R.string.reason_wording_borderline
             Reason.SENDER_LINK_MISMATCH -> R.string.reason_sender_link_mismatch
             Reason.MOBILE_SENDER_OFFICIAL_CLAIM -> R.string.reason_mobile_sender_claim
         },

@@ -61,6 +61,7 @@
     <string name="reason_link_unknown">Link goes to an unknown website</string>
     <string name="reason_mobile_number">Asks you to contact a personal mobile number</string>
     <string name="reason_link_official">Link goes to an official bank or government site</string>
+    <string name="reason_wording_borderline">Some wording is like scam messages, but not enough to call it one</string>
     <string name="reason_sender_registered">Sent from a registered bank or business sender</string>
     <string name="reason_sender_link_mismatch">The sender looks official, but the link is not that sender\'s own site</string>
     <string name="reason_mobile_sender_claim">Talks like a bank, but comes from a personal mobile number</string>

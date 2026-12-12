@@ -80,6 +80,12 @@ off the main thread (`Checker.preload`).
   approval for Aagu is not certain. Fallback opens the battery settings list.
 - Verified on the Android 15 emulator, including deny → next step → cancel → guide stops.
 
+**Medium on wording alone.** Below the alert threshold, wording scoring 70% of it or more shows Medium with a
+stated reason, but only for 8 or more words or when there is a link, number or amount; short chats such as "call
+me urgently" score near the threshold and are shown as Low. Measured 2026-12-12: about 3.5% of genuine messages
+in the held-out split still get this Medium (4.6% are warned in total, against 95.2% of scams). Raising the cut to
+0.45 would remove most of that but miss 4-8 points more scams; training on real genuine messages is the better fix.
+
 ### 2a-ii. Trusted senders (certified messages)
 
 - `core/sender/SenderCheck` reads the sender (notification title) as a TRAI header: optional two-letter

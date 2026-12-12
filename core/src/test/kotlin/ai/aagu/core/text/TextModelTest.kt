@@ -126,6 +126,20 @@ class TextModelTest {
     }
 
     @Test
+    fun `short chats near the threshold are Low, longer borderline wording is Medium and says why`() {
+        // Hand-written inputs, not real messages. The short ones scored 0.47-0.67 (threshold 0.67).
+        val a = TextAnalyzer(model)
+        for (chat in listOf("call me urgently", "please call me when free", "reply when you see this", "private sample text see you at six")) {
+            val v = a.check(chat)
+            assertTrue(v.score >= MEDIUM_SCORE, "precondition: '$chat' is in the borderline zone, score ${v.score}")
+            assertEquals(RiskBand.LOW, v.band(), chat)
+        }
+        val long = a.check("Please share the details today so that your account can be verified by our team")
+        assertEquals(RiskBand.MEDIUM, long.band(), "score ${long.score}")
+        assertEquals(listOf(Reason.WORDING_BORDERLINE), long.reasons)
+    }
+
+    @Test
     fun `bands map verdicts to Low, Medium and High`() {
         // Hand-written probes, not real messages.
         val a = TextAnalyzer(model)

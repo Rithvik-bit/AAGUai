@@ -20,6 +20,7 @@ enum class Reason(val english: String) {
     SENDER_REGISTERED("Sent from a registered bank or business sender"),
     SENDER_LINK_MISMATCH("Sender looks official, but the link is not that sender's own site"),
     MOBILE_SENDER_OFFICIAL_CLAIM("Talks like a bank, but comes from a personal mobile number"),
+    WORDING_BORDERLINE("Some wording is like scam messages, but not enough to call it one"),
 }
 
 /** Result of checking one message, before it becomes a [ScamEvent]. */
@@ -37,21 +38,29 @@ data class TextVerdict(
 /** The three-step scale users see (Low / Medium / High), as on the landing page. */
 enum class RiskBand { LOW, MEDIUM, HIGH }
 
-private val RISKY_LINK_REASONS = setOf(
+/** Reasons that alone make a not-suspicious message Medium, so Medium always has something to say. */
+private val MEDIUM_REASONS = setOf(
     Reason.LINK_LOOKALIKE, Reason.LINK_SHORTENED, Reason.LINK_IP, Reason.LINK_APK, Reason.LINK_CHEAP_DOMAIN,
-    Reason.SENDER_LINK_MISMATCH, Reason.MOBILE_SENDER_OFFICIAL_CLAIM,
+    Reason.SENDER_LINK_MISMATCH, Reason.MOBILE_SENDER_OFFICIAL_CLAIM, Reason.WORDING_BORDERLINE,
 )
 
-/** Score at or above which a not-suspicious message still shows Medium. */
+/** Score at or above which not-suspicious wording counts as borderline. */
 const val MEDIUM_SCORE = 0.35f
 
 /**
+ * A borderline score on fewer words than this, with no link, number or amount, is too little to warn on:
+ * the model scores chats like "call me urgently" near its threshold. Measured 2026-12-12: at 8 words,
+ * scams warned on the held-out sets moved by at most 0.1 point.
+ */
+const val MIN_BORDERLINE_WORDS = 8
+
+/**
  * Maps a verdict (and, when known, the engine's chain level) to the user-facing band:
- * suspicious wording or a HIGH/CRITICAL chain -> HIGH; a risky link or a borderline score -> MEDIUM.
+ * suspicious wording or a HIGH/CRITICAL chain -> HIGH; a risky link, sender or borderline wording -> MEDIUM.
  */
 fun TextVerdict.band(engineLevel: ai.aagu.core.RiskLevel = ai.aagu.core.RiskLevel.SAFE): RiskBand = when {
     isSuspicious || engineLevel >= ai.aagu.core.RiskLevel.HIGH -> RiskBand.HIGH
-    reasons.any { it in RISKY_LINK_REASONS } || score >= MEDIUM_SCORE -> RiskBand.MEDIUM
+    reasons.any { it in MEDIUM_REASONS } -> RiskBand.MEDIUM
     else -> RiskBand.LOW
 }
 
@@ -100,6 +109,8 @@ class TextAnalyzer(
         } else {
             if (suspicious) reasons += Reason.SCAM_WORDING
             if (mismatch) reasons += Reason.SENDER_LINK_MISMATCH
+            val enough = ex.tags.isNotEmpty() || ex.body.split(' ').count { it.isNotEmpty() } >= MIN_BORDERLINE_WORDS
+            if (!suspicious && score >= MEDIUM_SCORE && enough) reasons += Reason.WORDING_BORDERLINE
         }
         for (l in ex.links) linkReason(l.kind)?.let { if (suspicious || it != Reason.LINK_UNKNOWN) reasons += it }
         if ("#tld_cheap" in ex.tags) reasons += Reason.LINK_CHEAP_DOMAIN
