@@ -6,6 +6,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets Aagu show Android's one-tap "always run in the background" dialog, so the phone does not
+         stop auto-check. Normal permission; the user still decides in the dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- Package visibility (Android 11+): only the messaging apps auto-check can be turned on for. -->
     <queries>

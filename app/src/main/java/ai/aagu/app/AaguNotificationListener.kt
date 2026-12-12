@@ -58,9 +58,11 @@ class AaguNotificationListener : NotificationListenerService() {
         Checker.check(
             text,
             source = "notification",
+            sender = title,
             onResult = { r ->
                 val band = r.verdict.band(r.assessment.level)
-                debug("checked pkg=$pkg band=$band")
+                // Debug builds only: kind of sender and whether it was excused, never the name or number.
+                debug("checked pkg=$pkg band=$band sender=${r.verdict.sender?.kind} excused=${ai.aagu.core.text.Reason.SENDER_REGISTERED in r.verdict.reasons}")
                 AutoCheckSettings.recordChecked(ctx, System.currentTimeMillis(), band.name)
                 if (policy.shouldAlert(band, conversation, System.currentTimeMillis()) && AutoCheckSettings.canAlert(ctx)) {
                     Alerts.postHigh(ctx, text, title, AutoCheckSettings.appLabel(ctx, pkg))

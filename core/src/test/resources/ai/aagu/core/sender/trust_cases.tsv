@@ -1,0 +1,21 @@
+# Shared by the Kotlin test (SenderCheckTest) and the Python test (ml/tests/test_trust.py).
+# Hand-written inputs, not real messages. Columns: sender, expected, text (TAB-separated)
+# expected: EXCUSED = trusted sender, own links only, no mobile number asked for
+#           MISMATCH = trusted sender but a link that is not its own
+#           NONE = no trust effect
+VM-HDFCBK-S	EXCUSED	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.
+VM-HDFCBK-T	EXCUSED	Your OTP for login is 482913. Do not share it with anyone.
+AX-AXISBK-S	EXCUSED	Dear customer your KYC is pending. Update at https://www.axisbank.com/kyc to avoid restrictions.
+VM-SBIINB-S	EXCUSED	Dear customer update your details at https://sbi.bank.in/kyc today.
+VM-HDFCBK-T	MISMATCH	Dear customer your HDFC account will be blocked today. Update KYC now: http://hdfc-kyc-update.xyz/login
+VM-HDFCBK-S	MISMATCH	Your statement is ready: https://bit.ly/3abcXyz
+AX-AXISBK-S	MISMATCH	Your KYC is pending, verify at www.hdfcbank.com now
+VM-HDFCBK-S	NONE	Dear customer your KYC is pending, account will be blocked. Call 9876543210 now to update KYC.
+VM-HDFCBK-S	MISMATCH	Dear customer pay the fee at quick-pay.xyz to avoid block.
+VM-HDFCBK-P	NONE	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.
+VM-ICICIB-S	NONE	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.
+AB-ZZQQXX-S	NONE	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.
+9876543210	NONE	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.
+Mom	NONE	See you at 6 near the bus stand
+HDFC Bank	NONE	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.
+(981) 234-5678	NONE	Dear Customer, your credit card payment of Rs 4,520 is overdue. Pay immediately to avoid late fee and card block.

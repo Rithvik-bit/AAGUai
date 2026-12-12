@@ -53,6 +53,30 @@
                 android:textColor="@color/navy" />
         </LinearLayout>
 
+        <!-- One button that walks through every grant in order -->
+        <LinearLayout
+            style="@style/Aagu.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/guide_status"
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/navy" />
+
+            <Button
+                android:id="@+id/guide_button"
+                style="@style/Aagu.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/guide_button" />
+        </LinearLayout>
+
         <!-- Shown when Android hides message text from Aagu -->
         <LinearLayout
             android:id="@+id/blind"
@@ -157,6 +181,47 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
+        <!-- Step 3: battery, so the phone does not stop auto-check in the background -->
+        <LinearLayout
+            style="@style/Aagu.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/auto_step3"
+                android:textColor="@color/navy"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/step3_status"
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/step3_button"
+                style="@style/Aagu.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/auto_step3_button" />
+
+            <TextView
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/auto_step3_hint"
+                android:textSize="13sp" />
+        </LinearLayout>
+
         <!-- Diagnostics: proves whether notifications reach Aagu; no message text -->
         <LinearLayout
             style="@style/Aagu.Card"
@@ -242,6 +307,58 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/auto_xiaomi_alerts" />
+        </LinearLayout>
+
+        <!-- Samsung only: One UI's own background limits -->
+        <LinearLayout
+            android:id="@+id/samsung"
+            style="@style/Aagu.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/auto_samsung_title"
+                android:textColor="@color/navy"
+                android:textSize="16sp" />
+
+            <TextView
+                style="@style/Aagu.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingMultiplier="1.3"
+                android:text="@string/auto_samsung_body"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/samsung_sleeping"
+                style="@style/Aagu.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/auto_samsung_sleeping" />
+
+            <Button
+                android:id="@+id/samsung_battery"
+                style="@style/Aagu.Button.Ghost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/auto_samsung_battery" />
+
+            <Button
+                android:id="@+id/samsung_alerts"
+                style="@style/Aagu.Button.Ghost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/auto_samsung_alerts" />
         </LinearLayout>
 
         <Switch

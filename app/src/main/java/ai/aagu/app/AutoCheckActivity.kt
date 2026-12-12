@@ -22,12 +22,17 @@ import android.widget.Switch
 import android.widget.TextView
 
 /**
- * Auto-check setup: explains what happens, walks through the two system grants (alerts, notification
- * access), and lets the user pause auto-check or turn it off per app.
+ * Auto-check setup: explains what happens, walks through the system grants (alerts, notification
+ * access, battery, optional caller check), and lets the user pause auto-check or turn it off per app.
+ *
+ * "Turn on protection" runs a guided setup: each missing grant is opened in turn, and when the user
+ * comes back the next one opens. Each step is tried at most once per run, so a refusal never loops.
  */
 class AutoCheckActivity : Activity() {
 
     private lateinit var master: Switch
+    private var guiding = false
+    private val attempted = mutableSetOf<Protection.Step>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +54,58 @@ class AutoCheckActivity : Activity() {
         }
         buildApps()
         findViewById<Button>(R.id.call_button).setOnClickListener { turnOnCallCheck() }
+        findViewById<Button>(R.id.guide_button).setOnClickListener { startGuide() }
+        findViewById<Button>(R.id.step3_button).setOnClickListener { requestBattery() }
+        findViewById<View>(R.id.samsung).visibility = if (Protection.isSamsung()) View.VISIBLE else View.GONE
+        findViewById<Button>(R.id.samsung_sleeping).setOnClickListener {
+            if (Protection.samsungSleepingApps().none { launch(it) }) openAppInfo()
+        }
+        findViewById<Button>(R.id.samsung_battery).setOnClickListener { openAppInfo() }
+        findViewById<Button>(R.id.samsung_alerts).setOnClickListener {
+            if (!launch(Alerts.channelSettingsIntent(this))) openAppInfo()
+        }
+
+        if (savedInstanceState != null) {
+            guiding = savedInstanceState.getBoolean(KEY_GUIDING)
+            savedInstanceState.getStringArrayList(KEY_ATTEMPTED)?.forEach { attempted += Protection.Step.valueOf(it) }
+        } else if (intent.getBooleanExtra(EXTRA_GUIDE, false)) {
+            guiding = true // onResume starts the first step
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_GUIDING, guiding)
+        outState.putStringArrayList(KEY_ATTEMPTED, ArrayList(attempted.map { it.name }))
+    }
+
+    private fun startGuide() {
+        guiding = true
+        attempted.clear()
+        advance()
+    }
+
+    /** Opens the next grant that is still missing and not yet tried in this run; ends when none is left. */
+    private fun advance() {
+        if (!guiding || isFinishing) return
+        val next = Protection.guided(this).firstOrNull { !Protection.isDone(this, it) && it !in attempted }
+        if (next == null) {
+            guiding = false
+            refresh()
+            return
+        }
+        attempted += next
+        when (next) {
+            Protection.Step.ALERTS -> allowAlerts()
+            Protection.Step.ACCESS -> openNotificationAccess()
+            Protection.Step.BATTERY -> requestBattery()
+            Protection.Step.CALLS -> turnOnCallCheck()
+        }
+    }
+
+    private fun requestBattery() {
+        if (Protection.batteryUnrestricted(this)) return
+        if (!launch(Protection.batteryDialog(this)) && !launch(Protection.batteryList())) openAppInfo()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -59,6 +116,8 @@ class AutoCheckActivity : Activity() {
     override fun onResume() {
         super.onResume()
         refresh()
+        // Back from a settings screen or dialog: open the next missing step.
+        if (guiding) window.decorView.post { advance() }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -69,8 +128,17 @@ class AutoCheckActivity : Activity() {
     private fun refresh() {
         val alerts = AutoCheckSettings.canAlert(this)
         val access = AutoCheckSettings.hasNotificationAccess(this)
+        val battery = Protection.batteryUnrestricted(this)
         status(R.id.step1_status, alerts)
         status(R.id.step2_status, access)
+        status(R.id.step3_status, battery)
+        findViewById<Button>(R.id.step3_button).visibility = if (battery) View.GONE else View.VISIBLE
+        val missing = Protection.missing(this).size
+        findViewById<TextView>(R.id.guide_status).apply {
+            text = if (missing == 0) getString(R.string.guide_all_done) else getString(R.string.guide_left, missing)
+            setTextColor(getColor(if (missing == 0) R.color.risk_low else R.color.navy))
+        }
+        findViewById<Button>(R.id.guide_button).setText(if (missing == 0) R.string.guide_button_again else R.string.guide_button)
         findViewById<Button>(R.id.step1_button).visibility = if (alerts) View.GONE else View.VISIBLE
         findViewById<Button>(R.id.step2_button).setText(if (access) R.string.auto_step2_manage else R.string.auto_step2_button)
         findViewById<Button>(R.id.test_alert).isEnabled = alerts
@@ -248,4 +316,11 @@ class AutoCheckActivity : Activity() {
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    companion object {
+        /** Start the guided setup straight away (from the home screen's "Turn on protection"). */
+        const val EXTRA_GUIDE = "ai.aagu.app.extra.GUIDE"
+        private const val KEY_GUIDING = "guiding"
+        private const val KEY_ATTEMPTED = "attempted"
+    }
 }

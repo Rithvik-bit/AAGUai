@@ -60,7 +60,6 @@ data class CallerVerdict(
         timestamp = timestamp,
         score = score,
         reasons = reasons.map { it.english },
-        subject = number,
     )
 }
 

@@ -70,3 +70,33 @@ never test**. AI4Bharat Aksharantar (CC0/CC BY) can add a transliterated copy of
 >
 > **ఆగు AI – సందేశ దానం.** *(Telugu version: have a native speaker translate the English text above;
 > do not machine-translate consent.)*
+
+## Hard negatives from registered senders
+
+After `import_sms.py`, label the rows, then run `python data/header_report.py data/raw/d*.csv`. It lists, per
+sender header, legit / scam / unsure counts and TRAI suffixes, and flags headers that are candidates for
+`trusted_senders.tsv` (3+ legit rows, never a scam row, not promotional-only). Confirm a candidate on the
+sender's own site or tool before changing its status. Legit rows from registered headers (bank, OTP, courier,
+utility) are the hard negatives the model is missing today.
+
+## Solo collection (current plan: no donors, own inbox only)
+
+1. Export your own SMS with "SMS Backup & Restore" (XML) into `data/raw/`. That folder is gitignored; keep
+   these rows there and never commit them.
+2. `python -I data/import_sms.py data/raw/export.xml data/raw/self.csv --donor self`
+   Only business headers and short codes are kept. For a scam that came from a mobile number, copy that one
+   row in by hand instead of using `--include-personal` on the whole inbox.
+3. Read every row. Mask by hand what `clean.py` misses: names, addresses, balances, order and tracking IDs.
+   Then label it `scam` or `legit`.
+4. Before looking at any score, move the newest month (by `collected_on`) to `data/raw/self_test.csv`.
+   Never train on it.
+5. `python data/header_report.py data/raw/self.csv` for sender candidates.
+   `python -I ml/real_eval.py data/raw/self_test.csv` for the numbers. It puts stand-in digits back where
+   `clean.py` masked them, because the phone sees real digits.
+
+What this can and cannot show: your inbox is a good test for **false alarms** (bank, OTP, courier, telecom).
+It will not give 250+ scams from different campaigns, so it cannot prove 95% **recall**. For the pitch, ask the
+phone maker for an evaluation set or a pilot under NDA and score it with `real_eval.py`.
+
+If masked rows are ever used for training, restore stand-ins there too, or the model learns the mask tokens.
+

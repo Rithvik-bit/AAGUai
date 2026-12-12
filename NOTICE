@@ -1,0 +1,15 @@
+Aagu AI: third-party data used to train the bundled model aagu1.o
+
+Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), text filtered, deduplicated and
+converted to n-gram weights:
+- UCI SMS Spam Collection, doi:10.24432/C5CC84
+- bolewara/hinglish-scam-text-dataset (huggingface.co)
+- mobile-scam-analysis/mms-characterization (github.com), arXiv:2605.16656
+- Ridham115/indian-scam-sms-synthetic-audited (huggingface.co)
+- ArnabSaha1996/indiascam-9 (huggingface.co)
+
+Licence as stated on the dataset card:
+- anmolshrivastav/scam-ham-india (huggingface.co), Apache-2.0
+- anmolshrivastav/scam_ham_india_14_languages (huggingface.co), MIT
+
+Open licence questions: docs/PRIVACY_POLICY.md and data/SOURCES.md.

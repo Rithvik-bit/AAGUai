@@ -57,6 +57,8 @@ class CheckActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_check)
+        // Android writes the Recents thumbnail to disk; keep checked message text out of it.
+        if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false)
         Checker.preload()
         home = findViewById(R.id.home)
         checking = findViewById(R.id.checking)
@@ -125,7 +127,11 @@ class CheckActivity : Activity() {
         findViewById<Button>(R.id.home_call).setOnClickListener { dial1930() }
         findViewById<Button>(R.id.home_report).setOnClickListener { openReport() }
         findViewById<Button>(R.id.auto_button).setOnClickListener {
-            startActivity(Intent(this, AutoCheckActivity::class.java))
+            // Anything missing: go straight into the guided setup.
+            startActivity(
+                Intent(this, AutoCheckActivity::class.java)
+                    .putExtra(AutoCheckActivity.EXTRA_GUIDE, Protection.missing(this).isNotEmpty()),
+            )
         }
     }
 
@@ -135,14 +141,17 @@ class CheckActivity : Activity() {
         if (on) runCatching {
             android.service.notification.NotificationListenerService.requestRebind(AutoCheckSettings.listenerComponent(this))
         }
+        val missing = Protection.missing(this)
         findViewById<TextView>(R.id.auto_status).setText(
             when {
                 on && AutoCheckSettings.isBlind(this) -> R.string.home_auto_blind
-                on -> R.string.home_auto_on
-                else -> R.string.home_auto_off
+                on && missing.isEmpty() -> R.string.home_auto_on
+                on -> R.string.home_auto_needs_battery
+                Protection.Step.ACCESS in missing -> R.string.home_auto_off
+                else -> R.string.home_auto_partial
             },
         )
-        findViewById<Button>(R.id.auto_button).setText(if (on) R.string.home_auto_manage else R.string.home_auto_setup)
+        findViewById<Button>(R.id.auto_button).setText(if (missing.isEmpty()) R.string.home_auto_manage else R.string.home_protect)
     }
 
     private fun buildChips() {
@@ -240,11 +249,11 @@ class CheckActivity : Activity() {
         verdict.contentDescription = getString(R.string.risk_a11y, getString(look.title), (r.verdict.score * 100).toInt())
 
         val reasons = findViewById<LinearLayout>(R.id.reasons).apply { removeAllViews() }
-        val shown = r.verdict.reasons.filter { band != RiskBand.LOW || it == Reason.LINK_OFFICIAL }
+        val shown = r.verdict.reasons.filter { band != RiskBand.LOW || it == Reason.LINK_OFFICIAL || it == Reason.SENDER_REGISTERED }
         if (shown.isEmpty()) {
             reasons.addView(bodyText(getString(R.string.no_reasons)))
         } else {
-            shown.forEach { reasons.addView(reasonRow(reasonText(it), warning = it != Reason.LINK_OFFICIAL)) }
+            shown.forEach { reasons.addView(reasonRow(reasonText(it), warning = it != Reason.LINK_OFFICIAL && it != Reason.SENDER_REGISTERED)) }
         }
 
         findViewById<TextView>(R.id.next_body).setText(look.next)
@@ -316,6 +325,9 @@ class CheckActivity : Activity() {
             Reason.LINK_UNKNOWN -> R.string.reason_link_unknown
             Reason.MOBILE_NUMBER -> R.string.reason_mobile_number
             Reason.LINK_OFFICIAL -> R.string.reason_link_official
+            Reason.SENDER_REGISTERED -> R.string.reason_sender_registered
+            Reason.SENDER_LINK_MISMATCH -> R.string.reason_sender_link_mismatch
+            Reason.MOBILE_SENDER_OFFICIAL_CLAIM -> R.string.reason_mobile_sender_claim
         },
     )
 

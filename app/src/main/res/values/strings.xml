@@ -61,6 +61,9 @@
     <string name="reason_link_unknown">Link goes to an unknown website</string>
     <string name="reason_mobile_number">Asks you to contact a personal mobile number</string>
     <string name="reason_link_official">Link goes to an official bank or government site</string>
+    <string name="reason_sender_registered">Sent from a registered bank or business sender</string>
+    <string name="reason_sender_link_mismatch">The sender looks official, but the link is not that sender\'s own site</string>
+    <string name="reason_mobile_sender_claim">Talks like a bank, but comes from a personal mobile number</string>
 
     <!-- Auto-check -->
     <string name="home_auto_title">Auto-check new messages</string>
@@ -129,4 +132,21 @@
     <string name="call_alert_public">Aagu: be careful with this call</string>
     <string name="call_alert_body">Banks, police and government offices in India don\'t call from foreign or hidden numbers. Don\'t share OTPs or PINs, and don\'t install apps the caller asks for. If you lost money, call 1930.</string>
     <string name="call_alert_silenced">Aagu silenced the ringer. The call is still in your call log.</string>
+
+    <!-- Guided setup -->
+    <string name="guide_button">Turn on protection</string>
+    <string name="guide_button_again">Check all settings again</string>
+    <string name="guide_all_done">Protection is on. Every setting Aagu needs is allowed.</string>
+    <string name="guide_left">%1$d of 3 settings still needed. Tap below and Aagu will take you through them one by one.</string>
+    <string name="auto_step3">3. Keep Aagu running in the background</string>
+    <string name="auto_step3_button">Allow</string>
+    <string name="auto_step3_hint">Without this, some phones (Samsung, Xiaomi, Oppo, Vivo, Realme) stop Aagu to save battery, and auto-check goes quiet. Aagu only works when a notification arrives, so battery use stays low.</string>
+    <string name="home_auto_needs_battery">On, but your phone may stop Aagu in the background. Tap below to fix it.</string>
+    <string name="home_auto_partial">Not fully on. Tap below and Aagu will take you through the settings it needs.</string>
+    <string name="home_protect">Turn on protection</string>
+    <string name="auto_samsung_title">Samsung phones: one more setting</string>
+    <string name="auto_samsung_body">Samsung can still put Aagu to sleep. In Settings, Battery, Background usage limits: take Aagu AI out of \"Sleeping apps\" and \"Deep sleeping apps\", and add it to \"Never sleeping apps\". Also set Aagu AI\'s battery to \"Unrestricted\". For Aagu\'s scam alerts, allow pop-ups.</string>
+    <string name="auto_samsung_sleeping">Open background usage limits</string>
+    <string name="auto_samsung_battery">Open App info (battery)</string>
+    <string name="auto_samsung_alerts">Open alert settings</string>
 </resources>

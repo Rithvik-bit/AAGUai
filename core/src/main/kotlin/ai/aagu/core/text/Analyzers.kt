@@ -2,6 +2,9 @@ package ai.aagu.core.text
 
 import ai.aagu.core.EventType
 import ai.aagu.core.ScamEvent
+import ai.aagu.core.sender.SenderCheck
+import ai.aagu.core.sender.SenderKind
+import ai.aagu.core.sender.SenderVerdict
 
 /** Stable reason codes; the app maps them to localized strings (English, Telugu, Hindi). */
 enum class Reason(val english: String) {
@@ -14,6 +17,9 @@ enum class Reason(val english: String) {
     LINK_UNKNOWN("Link goes to an unknown website"),
     MOBILE_NUMBER("Asks you to contact a personal mobile number"),
     LINK_OFFICIAL("Link goes to an official bank or government site"),
+    SENDER_REGISTERED("Sent from a registered bank or business sender"),
+    SENDER_LINK_MISMATCH("Sender looks official, but the link is not that sender's own site"),
+    MOBILE_SENDER_OFFICIAL_CLAIM("Talks like a bank, but comes from a personal mobile number"),
 }
 
 /** Result of checking one message, before it becomes a [ScamEvent]. */
@@ -24,6 +30,8 @@ data class TextVerdict(
     val reasons: List<Reason>,
     val links: List<TextFeatures.Link>,
     val modelName: String,
+    /** What the sender name or number says; null when the caller did not know the sender. */
+    val sender: SenderVerdict? = null,
 )
 
 /** The three-step scale users see (Low / Medium / High), as on the landing page. */
@@ -31,6 +39,7 @@ enum class RiskBand { LOW, MEDIUM, HIGH }
 
 private val RISKY_LINK_REASONS = setOf(
     Reason.LINK_LOOKALIKE, Reason.LINK_SHORTENED, Reason.LINK_IP, Reason.LINK_APK, Reason.LINK_CHEAP_DOMAIN,
+    Reason.SENDER_LINK_MISMATCH, Reason.MOBILE_SENDER_OFFICIAL_CLAIM,
 )
 
 /** Score at or above which a not-suspicious message still shows Medium. */
@@ -63,24 +72,46 @@ fun meterPosition(band: RiskBand, score: Float): Float {
  * Text sensor analyzer: message -> verdict -> [ScamEvent] for the RiskEngine.
  * Pure and thread-safe; share one instance.
  */
-class TextAnalyzer(private val model: TextModel) {
+class TextAnalyzer(
+    private val model: TextModel,
+    private val senders: SenderCheck = SenderCheck.bundled(),
+) {
 
-    fun check(text: String): TextVerdict {
+    /**
+     * [sender] is the SMS sender name or number when known (notification title, SMS address); null for
+     * pasted or shared text. A trusted sender lowers a wording-only verdict, and only when every link in
+     * the message is that sender's own site and no personal number is asked for.
+     */
+    fun check(text: String, sender: String? = null): TextVerdict {
         val ex = TextFeatures.extract(text)
         val p = model.probability(TextFeatures.features(ex))
-        val score = model.engineScore(p)
-        val suspicious = p >= model.threshold
-        val reasons = buildList {
-            if (suspicious) add(Reason.SCAM_WORDING)
-            for (l in ex.links) linkReason(l.kind)?.let { if (suspicious || it != Reason.LINK_UNKNOWN) add(it) }
-            if ("#tld_cheap" in ex.tags) add(Reason.LINK_CHEAP_DOMAIN)
-            if (suspicious && "#phone" in ex.tags) add(Reason.MOBILE_NUMBER)
-        }.distinct()
-        return TextVerdict(p, score, suspicious, reasons, ex.links, model.name)
+        var score = model.engineScore(p)
+        var suspicious = p >= model.threshold
+        val sv = sender?.let { senders.check(it) }
+        val reasons = mutableListOf<Reason>()
+
+        val trust = if (sv != null) senderTrust(sv, ex) else SenderTrust.NONE
+        val excused = trust == SenderTrust.EXCUSED
+        val mismatch = trust == SenderTrust.MISMATCH
+        if (excused) {
+            suspicious = false
+            score = minOf(score, 0.1f)
+            reasons += Reason.SENDER_REGISTERED
+        } else {
+            if (suspicious) reasons += Reason.SCAM_WORDING
+            if (mismatch) reasons += Reason.SENDER_LINK_MISMATCH
+        }
+        for (l in ex.links) linkReason(l.kind)?.let { if (suspicious || it != Reason.LINK_UNKNOWN) reasons += it }
+        if ("#tld_cheap" in ex.tags) reasons += Reason.LINK_CHEAP_DOMAIN
+        if (suspicious && "#phone" in ex.tags) reasons += Reason.MOBILE_NUMBER
+        if (sv?.kind == SenderKind.MOBILE_NUMBER && CLAIMS_OFFICIAL.containsMatchIn(text.lowercase())) {
+            reasons += Reason.MOBILE_SENDER_OFFICIAL_CLAIM
+        }
+        return TextVerdict(p, score, suspicious, reasons.distinct(), ex.links, model.name, sv)
     }
 
-    fun toEvent(text: String, source: String, timestamp: Long): ScamEvent {
-        val v = check(text)
+    fun toEvent(text: String, source: String, timestamp: Long, sender: String? = null): ScamEvent {
+        val v = check(text, sender)
         return ScamEvent(
             type = EventType.TEXT,
             source = source,
@@ -91,7 +122,32 @@ class TextAnalyzer(private val model: TextModel) {
         )
     }
 
+    /** What a trusted sender does to the verdict (see [senderTrust]). */
+    enum class SenderTrust { EXCUSED, MISMATCH, NONE }
+
     companion object {
+        /**
+         * A trusted registered sender may excuse wording only when every link in the message is the
+         * sender's own site (or a .bank.in / government site) and no personal number or throwaway
+         * domain is involved. A link that is not the sender's own is a MISMATCH: the verdict stays and
+         * the user is told the sender looks official but the link is not. Mirrored in ml/trust.py.
+         */
+        fun senderTrust(sv: SenderVerdict, ex: TextFeatures.Extracted): SenderTrust {
+            if (!sv.trusted) return SenderTrust.NONE
+            val domains = sv.entity!!.domains
+            val linksOwn = ex.links.all { l ->
+                l.kind == "bank_in" || l.kind == "gov" || domains.any { d -> l.host == d || l.host.endsWith(".$d") }
+            }
+            return when {
+                linksOwn && "#phone" !in ex.tags && "#tld_cheap" !in ex.tags -> SenderTrust.EXCUSED
+                ex.links.isNotEmpty() && !linksOwn -> SenderTrust.MISMATCH
+                else -> SenderTrust.NONE
+            }
+        }
+
+        /** Wording that claims to be a bank or government body; from a personal mobile number it is a red flag. */
+        private val CLAIMS_OFFICIAL = Regex("\\b(sbi|hdfc|icici|axis|kotak|pnb|bank|kyc|rbi|upi|paytm|phonepe|aadhaar|aadhar|uidai|income ?tax|epfo)\\b")
+
         fun linkReason(kind: String): Reason? = when (kind) {
             "lookalike" -> Reason.LINK_LOOKALIKE
             "short" -> Reason.LINK_SHORTENED

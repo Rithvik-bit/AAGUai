@@ -68,6 +68,38 @@ off the main thread (`Checker.preload`).
   flow worked (scam SMS → HIGH alert → result screen). Behaviour on real phones (Pixel, Samsung,
   Xiaomi, Realme) is unverified.
 
+### 2a-i. Guided setup ("Turn on protection")
+
+- One button walks through every grant in order: alerts (runtime dialog) → notification access
+  (Settings screen; Android allows no dialog for it) → battery exemption (one-tap system dialog,
+  `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) → caller check (role dialog, optional). Done steps are skipped;
+  each step is tried once per run, so a refusal moves on instead of looping.
+- Home shows "On" only when alerts, access and battery are all granted; otherwise it names the gap.
+- Samsung and Xiaomi cards open their own background-limit screens (not public APIs; untested on real phones).
+- Play policy: the battery-exemption permission is allowed only for apps whose core function needs it;
+  approval for Aagu is not certain. Fallback opens the battery settings list.
+- Verified on the Android 15 emulator, including deny → next step → cancel → guide stops.
+
+### 2a-ii. Trusted senders (certified messages)
+
+- `core/sender/SenderCheck` reads the sender (notification title) as a TRAI header: optional two-letter
+  prefix, 3-11 character header, suffix -P promotional / -S service / -T transactional / -G government
+  (suffix rule in force since 6 May 2025, per the sources in `data/SOURCES.md`). Numbers written as
+  "(981) 234-5678" or "+91 98123-45678" count as mobile numbers; saved contact names count as unknown.
+- `core/.../trusted_senders.tsv` is the entity table: header, entity, status, official domains. **There is
+  no official public list of sender IDs** (searched 2026-12-11), so rows carry a status: `confirmed`
+  (checked on the sender's own page or tool), `listed` (community list only: Axis, SBI internet banking,
+  HDFC), `unconfirmed` (loaded, grants nothing). Upgrade rows after confirming with each bank.
+- A trusted sender (known entity, -T / -S / -G / no suffix; **never -P**) lowers a wording-only verdict to
+  Low **only if** every link is its own domain (or .bank.in / government) and no mobile number or
+  throwaway domain is involved. Otherwise the verdict stays and the reason says "sender looks official, but
+  the link is not that sender's own site". Bank talk from a personal mobile number gets Medium.
+- Python mirror `ml/trust.py` and a shared fixture (`trust_cases.tsv`) keep both sides identical;
+  `ml/real_eval.py` measures accuracy with the sender layer included.
+- Verified on the Android 15 emulator: overdue-payment SMS from `VM-HDFCBK-S` -> Low; same wording from a
+  mobile number -> High; `VM-HDFCBK-T` with a phishing link -> High; `VM-HDFCBK-P` -> High.
+- Not verified: whether each Messages app shows the raw header as the notification title on real phones.
+
 ### 2b. Caller check (call screening role, Android 10+)
 
 - The user grants Android's caller-screening role (`RoleManager.ROLE_CALL_SCREENING`); no runtime permission.

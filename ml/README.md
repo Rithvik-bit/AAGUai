@@ -11,6 +11,13 @@ Nothing here yet on purpose: models need data first (`data/`, target 500 clean m
 
 Targets to test: false alarms < 1%, recall > 85% on unseen campaigns, models ≤ 3 MB, p95 ≤ 50 ms.
 
+## Does it meet 95% / 1%? (`ml/real_eval.py`)
+
+`python -I ml/real_eval.py TEST.csv` scores a real labelled test set with and without the trusted-sender
+layer and reports scam recall and false-alarm rate with 95% Wilson intervals. The target (scam recall >= 95%,
+false alarms <= 1%) is "PROVEN" only when the intervals' bad ends meet it; otherwise it says how many more
+rows would settle it. Refuses synthetic rows. Needs real Indian rows (Telugu included) to mean anything.
+
 ## AAGU dataset pack (independent real-data evaluation)
 
 Campaign-grouped, non-synthetic splits from Mishra & Soni, IMC25 and an Indian SMS set, with a

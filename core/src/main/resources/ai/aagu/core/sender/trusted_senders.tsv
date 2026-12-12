@@ -1,0 +1,16 @@
+# Registered business senders Aagu may trust. Columns separated by TAB.
+# header   entity   status   domains   note
+#
+# status: confirmed   = checked against the entity's own published sender-ID page or verification tool
+#         listed      = named in a community list only (technofino.in thread, 2026-12); NOT official
+#         unconfirmed = remembered from public usage; loaded but grants NO trust until upgraded
+# Only "confirmed" and "listed" rows grant trust. There is no official public list of sender IDs
+# (searched 2026-12-11). Axis Bank offers a sender-ID check page; use bank tools to upgrade rows.
+# Trust only ever lowers a wording-only verdict; links must still be the entity's own sites.
+AXISBK	Axis Bank	listed	axisbank.com,axis.bank.in	
+SBIINB	State Bank of India (internet banking)	listed	sbi.co.in,onlinesbi.sbi,onlinesbi.com,sbi.bank.in	
+HDFCBK	HDFC Bank	listed	hdfcbank.com,hdfc.bank.in	
+ICICIB	ICICI Bank	unconfirmed	icicibank.com,icici.bank.in	
+SBIUPI	State Bank of India (UPI)	unconfirmed	sbi.co.in,onlinesbi.sbi,sbi.bank.in	
+KOTAKB	Kotak Mahindra Bank	unconfirmed	kotak.com,kotak.bank.in	
+PNBSMS	Punjab National Bank	unconfirmed	pnbindia.in,pnb.bank.in	

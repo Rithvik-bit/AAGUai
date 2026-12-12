@@ -43,12 +43,12 @@ object Checker {
     }
 
     /** [source] is "shared" for share/select/paste and "notification" for auto-check. */
-    fun check(text: String, onResult: (Result) -> Unit, onError: (Throwable) -> Unit, source: String = "shared") {
+    fun check(text: String, onResult: (Result) -> Unit, onError: (Throwable) -> Unit, source: String = "shared", sender: String? = null) {
         worker.execute {
             try {
                 val now = maxOf(System.currentTimeMillis(), lastTimestamp).also { lastTimestamp = it }
-                val verdict = analyzer.check(text)
-                val assessment = engine.onEvent(analyzer.toEvent(text, source = source, timestamp = now))
+                val verdict = analyzer.check(text, sender)
+                val assessment = engine.onEvent(analyzer.toEvent(text, source = source, timestamp = now, sender = sender))
                 onResult(Result(verdict, assessment))
             } catch (t: Throwable) {
                 onError(t)
